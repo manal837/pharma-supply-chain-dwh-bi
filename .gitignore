@@ -218,3 +218,41 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Original datasets - do not upload
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated and processed datasets
+data/generated/*
+!data/generated/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Database files
+*.duckdb
+*.sqlite
+*.db
+
+# Airflow logs
+logs/
+airflow/logs/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+*.log
+.DS_Store
