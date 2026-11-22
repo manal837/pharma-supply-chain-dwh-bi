@@ -1,0 +1,33 @@
+.env
+data/raw/
+data/raw_source
+data/landing/*
+data/generated/*
+data/warehouse/
+*.duckdb
+__pycache__/
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python caches and compiled files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local logs and temporary files
+*.log
+*.tmp
+
+# Local operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment overrides
+.env.*
+!.env.example

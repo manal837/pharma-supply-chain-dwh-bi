@@ -1,0 +1,16 @@
+# Business thresholds used by transformations. Each one is an ASSUMPTION unless noted.
+shock_threshold_g: 2.5            # inferred from source ThresholdBreachFlag (not documented by source)
+iot_interval_minutes:             # observed sampling cadence in source data
+  WarehouseZone: 180
+  Shipment: 30
+excursion_gap_tolerance_readings: 1   # consecutive breaching readings (same device) form one episode
+expiry_buckets_days: [30, 60, 90, 180]
+near_expiry_source_days: 180      # verified definition of the source NearExpiryFlag
+active_pair_window_days: 90       # ASSUMPTION A9: medicine x warehouse is 'active' for 90 days after last outbound
+doi_window_days: 30               # trailing outbound window for days-of-inventory
+stockout_doi_critical_factor: 0.5 # DOI < 0.5 x SafetyStockDays  -> Critical
+stockout_doi_at_risk_factor: 1.0  # DOI < 1.0 x SafetyStockDays  -> At risk
+overstock_doi_factor: 4.0         # DOI > 4 x SafetyStockDays    -> Overstock
+fast_mover_percentile: 0.75       # top quartile of trailing-12-month units
+slow_mover_percentile: 0.25
+dq_min_quality_pct: 99.0          # alert threshold on the DQ dashboard
