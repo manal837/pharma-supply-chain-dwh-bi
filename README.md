@@ -1,5 +1,15 @@
 # Pharmaceutical Supply Chain Data Warehouse, Automated Pipeline & BI Platform
 
+## Group Members
+
+| Name | Student ID |
+|---|---|
+| Manal Fatima | 29018 |
+| Hamna Hammad | 29003 |
+
+**Course:** Intelligent Data Architectures (IDA)  
+**Submission:** Milestone 1 - Sales and Demand Intelligence (SDI) Data Warehouse
+
 ## Milestone 1 — Completed implementation
 
 This submission covers the first phase of the pharmaceutical supply-chain data warehouse and BI project.
