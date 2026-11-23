@@ -1,0 +1,17 @@
+{
+ "cycle": 1,
+ "seed": 42,
+ "period": [
+  "2026-01-01",
+  "2026-01-31"
+ ],
+ "scenarios": [],
+ "rows": {
+  "manufacturing": 16,
+  "delivery": 29,
+  "warehouse": 4624,
+  "hospital": 756,
+  "sales": 9456,
+  "iot": 8844
+ }
+}
