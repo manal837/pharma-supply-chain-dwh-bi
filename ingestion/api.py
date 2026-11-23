@@ -1,8 +1,4 @@
-"""REST ingestion endpoint (API-based ingestion). Run: uvicorn ingestion.api:app --port 8000
 
-POST /ingest/{domain}   body: JSON list of records using the source column names
-Records are written to the landing zone as a CSV (audit trail) and loaded through the same validated loader as files.
-"""
 import time
 from fastapi import FastAPI, HTTPException
 import pandas as pd
