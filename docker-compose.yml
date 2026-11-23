@@ -1,0 +1,30 @@
+# Starting point (NOT run in the build environment). Set passwords via environment, never in this file.
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_USER: pharma, POSTGRES_PASSWORD: "${PG_PASSWORD:?set PG_PASSWORD}", POSTGRES_DB: pharma_ods }
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data", "./sql/01_postgres_ods_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro"]
+  airflow:
+    image: apache/airflow:2.10.5
+    depends_on: [postgres]
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/pharma/dags
+      PHARMA_HOME: /opt/pharma
+      PYTHONPATH: /opt/pharma
+      PG_DSN: "postgresql://pharma:${PG_PASSWORD}@postgres:5432/pharma_ods"
+      DUCKDB_PATH: /opt/pharma/data/warehouse/pharma_dw.duckdb
+      SERVING_DUCKDB_PATH: /opt/pharma/data/warehouse/pharma_serving.duckdb
+      _PIP_ADDITIONAL_REQUIREMENTS: "duckdb psycopg2-binary pandas pyyaml python-calamine tabulate openpyxl"
+    volumes: [".:/opt/pharma"]
+    ports: ["8080:8080"]
+    command: standalone
+  superset:
+    image: apache/superset:latest
+    depends_on: [postgres]
+    environment: { SUPERSET_SECRET_KEY: "${SUPERSET_SECRET_KEY:?set it}" }
+    volumes: [".:/opt/pharma:ro"]
+    ports: ["8088:8088"]
+    # then: pip install duckdb-engine; add database  duckdb:////opt/pharma/data/warehouse/pharma_serving.duckdb  (read-only)
+volumes: { pgdata: {} }

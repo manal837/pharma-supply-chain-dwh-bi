@@ -1,0 +1,24 @@
+﻿services:
+  airflow:
+    image: apache/airflow:2.10.5
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/pharma/dags
+      AIRFLOW__CORE__DAGBAG_IMPORT_TIMEOUT: "120"
+      AIRFLOW__CORE__DAG_FILE_PROCESSOR_TIMEOUT: "180"
+      PHARMA_HOME: /opt/pharma
+      PYTHONPATH: /opt/pharma
+      PG_DSN: "${AIRFLOW_PG_DSN:?Missing AIRFLOW_PG_DSN}"
+      DUCKDB_PATH: /opt/pharma/data/warehouse/pharma_dw.duckdb
+      SERVING_DUCKDB_PATH: /opt/pharma/data/warehouse/pharma_serving.duckdb
+      _PIP_ADDITIONAL_REQUIREMENTS: "duckdb psycopg2-binary pandas pyyaml python-calamine tabulate openpyxl numpy"
+    volumes:
+      - .:/opt/pharma
+      - airflow_metadata:/opt/airflow
+    ports:
+      - "8080:8080"
+    command: standalone
+    restart: unless-stopped
+
+volumes:
+  airflow_metadata:

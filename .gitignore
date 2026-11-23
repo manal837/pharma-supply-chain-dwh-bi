@@ -31,3 +31,7 @@ Thumbs.db
 # Local environment overrides
 .env.*
 !.env.example
+
+.airflow-connection.env
+
+.airflow-connection.env

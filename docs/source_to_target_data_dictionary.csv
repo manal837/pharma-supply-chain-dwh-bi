@@ -1,0 +1,273 @@
+source_file,domain,column_no,column,source_type,business_key_part,decision_code,decision,persisted_in_stg,target,reason
+01_master_data.csv,master,1,MedicineID,text,Y,K,1 - Include in DWH,Y,dim_medicine.medicine_id,Business key; joins every fact table
+01_master_data.csv,master,2,InternalSKU,text,,K,1 - Include in DWH,Y,dim_medicine.internal_sku,ERP alternate key; needed to trace back to source system
+01_master_data.csv,master,3,GTIN14,text,,X,2 - Include after transformation,Y,dim_medicine.gtin14,GS1 product id; loaded as TEXT (CSV import drops the leading zero)
+01_master_data.csv,master,4,GenericName,text,,K,1 - Include in DWH,Y,dim_medicine.generic_name,Primary product label on every dashboard
+01_master_data.csv,master,5,FictionalBrandName,text,,K,1 - Include in DWH,Y,dim_medicine.brand_name,Display label / brand analysis
+01_master_data.csv,master,6,DiseaseCategory,text,,K,1 - Include in DWH,Y,dim_medicine.disease_category,Top level of therapeutic hierarchy; links to hospital disease demand
+01_master_data.csv,master,7,ICD10Category,text,,K,1 - Include in DWH,Y,dim_medicine.icd10_category,Standard clinical grouping used by hospital demand
+01_master_data.csv,master,8,ATCCode,text,,K,1 - Include in DWH,Y,dim_medicine.atc_code,WHO ATC code: standard drill-down for therapeutic analysis
+01_master_data.csv,master,9,TherapeuticClass,text,,K,1 - Include in DWH,Y,dim_medicine.therapeutic_class,Mid hierarchy level (49 classes) for category performance
+01_master_data.csv,master,10,DosageForm,text,,K,1 - Include in DWH,Y,dim_medicine.dosage_form,Separates injectables/inhalers (handling risk) from tablets
+01_master_data.csv,master,11,Strength,text,,K,1 - Include in DWH,Y,dim_medicine.strength,Distinguishes SKU variants
+01_master_data.csv,master,12,RouteOfAdministration,text,,K,1 - Include in DWH,Y,dim_medicine.route,Clinical grouping
+01_master_data.csv,master,13,PackSize,integer,,K,1 - Include in DWH,Y,dim_medicine.pack_size,Unit conversion if packs must be converted to units
+01_master_data.csv,master,14,BaseUnitOfMeasure,text,,K,1 - Include in DWH,Y,dim_medicine.base_uom,Defines what a 'pack' means across all quantity measures
+01_master_data.csv,master,15,PrescriptionClass,text,,K,1 - Include in DWH,Y,dim_medicine.prescription_class,Rx vs OTC slicing; cross-checked with sales Rx flag
+01_master_data.csv,master,16,ControlledMedicineFlag,text,,K,1 - Include in DWH,Y,dim_medicine.controlled_flag,Higher regulatory sensitivity: prioritises risk alerts
+01_master_data.csv,master,17,ColdChainFlag,text,,K,1 - Include in DWH,Y,dim_medicine.cold_chain_flag,Drives thermal profile and cold-chain KPIs
+01_master_data.csv,master,18,StorageMinTempC,integer,,K,1 - Include in DWH,Y,dim_medicine.temp_min_c,Medicine-specific excursion threshold
+01_master_data.csv,master,19,StorageMaxTempC,integer,,K,1 - Include in DWH,Y,dim_medicine.temp_max_c,Medicine-specific excursion threshold
+01_master_data.csv,master,20,MaxHumidityPct,integer,,K,1 - Include in DWH,Y,dim_medicine.humidity_max_pct,Medicine-specific humidity threshold
+01_master_data.csv,master,21,ShelfLifeMonths,integer,,K,1 - Include in DWH,Y,dim_medicine.shelf_life_months,Validates batch expiry; shelf-life consumption analysis
+01_master_data.csv,master,22,MinimumRemainingShelfLifeDays,integer,,K,1 - Include in DWH,Y,dim_medicine.min_remaining_shelf_life_days,Medicine-specific sellability floor: better near-expiry rule than a flat 180 days
+01_master_data.csv,master,23,PrimarySupplierID,text,,K,1 - Include in DWH,Y,dim_medicine.primary_supplier_id,"Only supplier info available (no supplier master): kept as attribute, not a dimension"
+01_master_data.csv,master,24,PrimaryPlantID,text,,K,1 - Include in DWH,Y,dim_medicine.primary_plant_id,Default plant for replenishment
+01_master_data.csv,master,25,ManufacturingLeadTimeDays,integer,,K,1 - Include in DWH,Y,dim_medicine.lead_time_days,Replenishment horizon in reorder logic
+01_master_data.csv,master,26,StandardBatchSizePacks,integer,,K,1 - Include in DWH,Y,dim_medicine.standard_batch_size,Planned batch quantity / order-size benchmark
+01_master_data.csv,master,27,SafetyStockDays,integer,,K,1 - Include in DWH,Y,dim_medicine.safety_stock_days,Target buffer that defines stockout/overstock thresholds
+01_master_data.csv,master,28,ReorderReviewCycleDays,integer,,R,3 - Raw/staging only,N,-,Constant 7 for all medicines: no analytical variance; kept as config parameter
+01_master_data.csv,master,29,UnitManufacturingCostUSD,decimal,,K,1 - Include in DWH,Y,dim_medicine.unit_cost_usd,Cost basis for inventory valuation and company-level margin
+01_master_data.csv,master,30,WholesalePriceUSD,decimal,,K,1 - Include in DWH,Y,dim_medicine.wholesale_price_usd,Alternative valuation; equals sales COGS
+01_master_data.csv,master,31,RecommendedRetailPriceUSD,decimal,,K,1 - Include in DWH,Y,dim_medicine.retail_price_usd,Equals sales unit price; price-change tracking
+01_master_data.csv,master,32,ProductStatus,text,,K,1 - Include in DWH,Y,dim_medicine.product_status,SCD2 tracked attribute (all Active today)
+01_master_data.csv,master,33,EffectiveFromDate,date (ISO),Y,X,2 - Include after transformation,Y,dim_medicine.valid_from,Start of SCD2 validity
+01_master_data.csv,master,34,SourceSystem,text,,R,3 - Raw/staging only,N,-,Constant; lineage already held in raw metadata
+02_manufacturing_data.csv,manufacturing,1,ManufacturingOrderID,text,Y,K,1 - Include in DWH,Y,fact_manufacturing.manufacturing_order_id,Business key (degenerate)
+02_manufacturing_data.csv,manufacturing,2,ProductionBatchID,text,,K,1 - Include in DWH,Y,dim_batch.production_batch_id,"Traceability spine: links delivery, lots, sales"
+02_manufacturing_data.csv,manufacturing,3,MedicineID,text,,K,1 - Include in DWH,Y,dim_medicine FK,Conformed dimension key
+02_manufacturing_data.csv,manufacturing,4,GTIN14,text,,R,3 - Raw/staging only,N,-,Copy of master GTIN: redundant
+02_manufacturing_data.csv,manufacturing,5,PlantID,text,,K,1 - Include in DWH,Y,dim_plant FK,Production site; manufacturer delay analysis
+02_manufacturing_data.csv,manufacturing,6,OrderDate,date (ISO),,K,1 - Include in DWH,Y,fact.order_date_key,Start of order-to-release lifecycle
+02_manufacturing_data.csv,manufacturing,7,DemandSignalSource,text,,K,1 - Include in DWH,Y,dim_mfg_context,Why the batch was ordered: links production to demand (junk dim)
+02_manufacturing_data.csv,manufacturing,8,PlanningRunType,text,,K,1 - Include in DWH,Y,dim_mfg_context,Planned vs exception planning (junk dim)
+02_manufacturing_data.csv,manufacturing,9,ManufacturingPriority,text,,K,1 - Include in DWH,Y,dim_mfg_context,Priority mix (junk dim)
+02_manufacturing_data.csv,manufacturing,10,PlannedStartDate,date (ISO),,K,1 - Include in DWH,Y,fact.planned_start_date_key,Schedule adherence
+02_manufacturing_data.csv,manufacturing,11,PlannedCompletionDate,date (ISO),,K,1 - Include in DWH,Y,fact.planned_completion_date_key,Delay = actual - planned
+02_manufacturing_data.csv,manufacturing,12,ActualStartDate,date (ISO),,K,1 - Include in DWH,Y,fact.actual_start_date_key,Lead-time analysis
+02_manufacturing_data.csv,manufacturing,13,ActualCompletionDate,date (ISO),,K,1 - Include in DWH,Y,fact.actual_completion_date_key,Lead-time analysis; expiry is anchored here
+02_manufacturing_data.csv,manufacturing,14,PlannedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.planned_qty_packs,Plan vs actual
+02_manufacturing_data.csv,manufacturing,15,ActualQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.actual_qty_packs,Production volume
+02_manufacturing_data.csv,manufacturing,16,RejectedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.rejected_qty_packs,Quality loss
+02_manufacturing_data.csv,manufacturing,17,ReleasedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.released_qty_packs,Sellable supply entering the chain
+02_manufacturing_data.csv,manufacturing,18,YieldPct,decimal,,X,2 - Include after transformation,Y,fact.yield_pct,Recomputed as released/actual (source matches 100%)
+02_manufacturing_data.csv,manufacturing,19,BatchStatus,text,,K,1 - Include in DWH,Y,dim_batch.batch_status,Released vs Rejected
+02_manufacturing_data.csv,manufacturing,20,QualityTestStatus,text,,K,1 - Include in DWH,Y,dim_batch.quality_status,Passed / Conditional pass / Failed
+02_manufacturing_data.csv,manufacturing,21,QualitySampleDate,date (ISO),,K,1 - Include in DWH,Y,fact.qc_sample_date_key,QC cycle time
+02_manufacturing_data.csv,manufacturing,22,BatchReleaseDate,date (ISO),,K,1 - Include in DWH,Y,fact.release_date_key,Earliest date stock can ship
+02_manufacturing_data.csv,manufacturing,23,ExpiryDate,date (ISO),,K,1 - Include in DWH,Y,dim_batch.expiry_date,Core of FEFO and expiry-risk analysis
+02_manufacturing_data.csv,manufacturing,24,StandardBatchSizePacks,integer,,R,3 - Raw/staging only,N,-,Copy of master value: use dim_medicine
+02_manufacturing_data.csv,manufacturing,25,ManufacturingLeadTimeDays,integer,,R,3 - Raw/staging only,N,-,Copy of master value: use dim_medicine
+02_manufacturing_data.csv,manufacturing,26,SetupHours,decimal,,K,1 - Include in DWH,Y,fact.setup_hours,Capacity / efficiency
+02_manufacturing_data.csv,manufacturing,27,RunHours,decimal,,K,1 - Include in DWH,Y,fact.run_hours,Capacity / efficiency
+02_manufacturing_data.csv,manufacturing,28,DowntimeHours,decimal,,K,1 - Include in DWH,Y,fact.downtime_hours,Plant reliability
+02_manufacturing_data.csv,manufacturing,29,DelayDays,integer,,K,1 - Include in DWH,Y,fact.delay_days,Manufacturer delay KPI (verified = actual - planned completion)
+02_manufacturing_data.csv,manufacturing,30,DelayReason,text,,X,2 - Include after transformation,Y,fact.delay_reason,Root cause; literal 'None' recoded to 'No delay'
+02_manufacturing_data.csv,manufacturing,31,LaborCostUSD,decimal,,K,1 - Include in DWH,Y,fact.labor_cost_usd,Cost breakdown
+02_manufacturing_data.csv,manufacturing,32,MaterialCostUSD,decimal,,K,1 - Include in DWH,Y,fact.material_cost_usd,Cost breakdown
+02_manufacturing_data.csv,manufacturing,33,OverheadCostUSD,decimal,,K,1 - Include in DWH,Y,fact.overhead_cost_usd,Cost breakdown
+02_manufacturing_data.csv,manufacturing,34,TotalManufacturingCostUSD,decimal,,K,1 - Include in DWH,Y,fact.total_cost_usd,Batch cost (verified = sum of the three)
+02_manufacturing_data.csv,manufacturing,35,CostPerReleasedPackUSD,decimal,,X,2 - Include after transformation,Y,dim_batch.cost_per_pack_usd,Actual batch valuation rate; NULL for rejected batches
+02_manufacturing_data.csv,manufacturing,36,DeviationFlag,text,,K,1 - Include in DWH,Y,fact.deviation_flag,Quality deviation indicator
+02_manufacturing_data.csv,manufacturing,37,DeviationCategory,text,,X,2 - Include after transformation,Y,fact.deviation_category,Deviation root cause; 'None' recoded to 'No deviation'
+02_manufacturing_data.csv,manufacturing,38,SourceSystem,text,,R,3 - Raw/staging only,N,-,Constant (MES_QMS_INTEGRATED)
+02_manufacturing_data.csv,manufacturing,39,RecordCreatedTimestampUTC,timestamp UTC,,R,3 - Raw/staging only,N,-,Source-system load timestamp used as incremental watermark; no analytic value
+03_manufacturer_delivery_data.csv,delivery,1,ShipmentID,text,Y,K,1 - Include in DWH,Y,dim_shipment.shipment_id,Shipment header key; IoT join key
+03_manufacturer_delivery_data.csv,delivery,2,ShipmentLineNumber,integer,Y,K,1 - Include in DWH,Y,fact.line_no,Second half of the composite key
+03_manufacturer_delivery_data.csv,delivery,3,SSCC18,text,,K,1 - Include in DWH,Y,dim_shipment.sscc18,GS1 logistic-unit id; text with leading zero; traceability
+03_manufacturer_delivery_data.csv,delivery,4,ManufacturingOrderID,text,,K,1 - Include in DWH,Y,dim_batch link,Batch-level lineage back to manufacturing
+03_manufacturer_delivery_data.csv,delivery,5,ProductionBatchID,text,,K,1 - Include in DWH,Y,dim_batch FK,Batch traceability
+03_manufacturer_delivery_data.csv,delivery,6,MedicineID,text,,K,1 - Include in DWH,Y,dim_medicine FK,Conformed dimension key
+03_manufacturer_delivery_data.csv,delivery,7,GTIN14,text,,R,3 - Raw/staging only,N,-,Redundant with master
+03_manufacturer_delivery_data.csv,delivery,8,OriginPlantID,text,,K,1 - Include in DWH,Y,dim_plant FK,Origin
+03_manufacturer_delivery_data.csv,delivery,9,OriginPlantGLN,text,,X,2 - Include after transformation,Y,dim_plant.gln,"Attribute of plant dim, not the fact"
+03_manufacturer_delivery_data.csv,delivery,10,OriginPlantName,text,,X,2 - Include after transformation,Y,dim_plant.plant_name,"Attribute of plant dim, not the fact"
+03_manufacturer_delivery_data.csv,delivery,11,DestinationWarehouseID,text,,K,1 - Include in DWH,Y,dim_warehouse FK,Destination
+03_manufacturer_delivery_data.csv,delivery,12,DestinationWarehouseGLN,text,,X,2 - Include after transformation,Y,dim_warehouse.gln,Attribute of warehouse dim
+03_manufacturer_delivery_data.csv,delivery,13,DestinationWarehouseName,text,,X,2 - Include after transformation,Y,dim_warehouse.warehouse_name,Attribute of warehouse dim
+03_manufacturer_delivery_data.csv,delivery,14,DestinationCity,text,,X,2 - Include after transformation,Y,dim_warehouse.city,Attribute of warehouse dim
+03_manufacturer_delivery_data.csv,delivery,15,DestinationState,text,,X,2 - Include after transformation,Y,dim_warehouse.state,Used by hospital-to-warehouse region mapping
+03_manufacturer_delivery_data.csv,delivery,16,DestinationCountryCode,text,,R,3 - Raw/staging only,N,-,Constant US
+03_manufacturer_delivery_data.csv,delivery,17,CarrierID,text,,K,1 - Include in DWH,Y,dim_carrier.carrier_id,Carrier performance
+03_manufacturer_delivery_data.csv,delivery,18,CarrierName,text,,X,2 - Include after transformation,Y,dim_carrier.carrier_name,Attribute of carrier dim
+03_manufacturer_delivery_data.csv,delivery,19,TransportMode,text,,X,2 - Include after transformation,Y,dim_carrier.transport_mode,Each carrier has exactly one mode
+03_manufacturer_delivery_data.csv,delivery,20,ColdChainRequiredFlag,text,,K,1 - Include in DWH,Y,dim_shipment.cold_chain_required,Defines thermal profile of the shipment
+03_manufacturer_delivery_data.csv,delivery,21,DispatchDate,date (ISO),,K,1 - Include in DWH,Y,fact.dispatch_date_key,Lead-time start
+03_manufacturer_delivery_data.csv,delivery,22,PromisedDeliveryDate,date (ISO),,K,1 - Include in DWH,Y,fact.promised_date_key,On-time baseline
+03_manufacturer_delivery_data.csv,delivery,23,ActualDeliveryDate,date (ISO),,K,1 - Include in DWH,Y,fact.actual_date_key,On-time / receipt date
+03_manufacturer_delivery_data.csv,delivery,24,ShipmentStatus,text,,R,3 - Raw/staging only,N,-,Constant Delivered
+03_manufacturer_delivery_data.csv,delivery,25,ShippedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.shipped_qty_packs,OTIF / fill measures
+03_manufacturer_delivery_data.csv,delivery,26,ReceivedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.received_qty_packs,Quantity entering inventory
+03_manufacturer_delivery_data.csv,delivery,27,DamagedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.damaged_qty_packs,Handling loss (received = shipped - damaged - short)
+03_manufacturer_delivery_data.csv,delivery,28,ShortQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.short_qty_packs,Shortage
+03_manufacturer_delivery_data.csv,delivery,29,DistanceMiles,integer,,X,2 - Include after transformation,Y,dim_shipment.distance_miles,Shipment-level attribute (repeats per line): kept in dim to avoid double counting
+03_manufacturer_delivery_data.csv,delivery,30,TransitHours,integer,,X,2 - Include after transformation,Y,dim_shipment.transit_hours,Shipment-level attribute: kept in dim
+03_manufacturer_delivery_data.csv,delivery,31,OnTimeDeliveryFlag,text,,K,1 - Include in DWH,Y,dim_delivery_outcome,On-time (shipment-level) - junk dim
+03_manufacturer_delivery_data.csv,delivery,32,InFullDeliveryFlag,text,,K,1 - Include in DWH,Y,dim_delivery_outcome,In-full (line-level) - junk dim
+03_manufacturer_delivery_data.csv,delivery,33,OTIFFlag,text,,K,1 - Include in DWH,Y,dim_delivery_outcome,OTIF (verified = on-time AND in-full)
+03_manufacturer_delivery_data.csv,delivery,34,FreightCostUSD,decimal,,K,1 - Include in DWH,Y,fact.freight_cost_usd,Line-allocated freight cost: safe to sum at line grain
+03_manufacturer_delivery_data.csv,delivery,35,FreightCostPerPackUSD,decimal,,X,2 - Include after transformation,Y,fact.freight_cost_per_pack_usd,Recomputed = freight / shipped
+03_manufacturer_delivery_data.csv,delivery,36,SealNumber,text,,X,2 - Include after transformation,Y,dim_shipment.seal_number,Tamper-evidence identifier for traceability (shipment-level)
+03_manufacturer_delivery_data.csv,delivery,37,TemperatureMonitoringRequiredFlag,text,,K,1 - Include in DWH,Y,dim_shipment.monitoring_required,Cold-chain monitoring obligation
+03_manufacturer_delivery_data.csv,delivery,38,TemperatureExcursionFlag,text,,Q,5 - Investigate / keep as source-reported,Y,dim_shipment.excursion_flag_reported,Constant N for all 999 rows: kept as 'source-reported'; real excursions derived from IoT
+03_manufacturer_delivery_data.csv,delivery,39,ProofOfDeliveryFlag,text,,R,3 - Raw/staging only,N,-,Constant Y
+03_manufacturer_delivery_data.csv,delivery,40,DeliveryExceptionReason,text,,X,2 - Include after transformation,Y,dim_delivery_outcome,Root cause of late/short deliveries; 'None' recoded to 'No exception'
+03_manufacturer_delivery_data.csv,delivery,41,EPCISEventType,text,,R,3 - Raw/staging only,N,-,Constant text; EPCIS concept is represented by shipment/SSCC keys
+03_manufacturer_delivery_data.csv,delivery,42,SourceSystem,text,,R,3 - Raw/staging only,N,-,Constant (TMS_EPCIS_GATEWAY)
+04_warehouse_data.csv,warehouse,1,InventorySnapshotID,text,Y,K,1 - Include in DWH,Y,fact.inventory_snapshot_id,Business key (degenerate)
+04_warehouse_data.csv,warehouse,2,SnapshotDate,date (ISO),,K,1 - Include in DWH,Y,fact.snapshot_date_key,Partition and time axis
+04_warehouse_data.csv,warehouse,3,WarehouseLotID,text,,K,1 - Include in DWH,Y,dim_lot.warehouse_lot_id,Lot-level stock visibility
+04_warehouse_data.csv,warehouse,4,InboundShipmentID,text,,K,1 - Include in DWH,Y,dim_lot.inbound_shipment_id,Lot -> shipment traceability
+04_warehouse_data.csv,warehouse,5,InboundShipmentLineNumber,integer,,K,1 - Include in DWH,Y,dim_lot.inbound_line_no,Lot -> shipment line traceability
+04_warehouse_data.csv,warehouse,6,ProductionBatchID,text,,K,1 - Include in DWH,Y,dim_batch FK,Lot -> batch traceability
+04_warehouse_data.csv,warehouse,7,MedicineID,text,,K,1 - Include in DWH,Y,dim_medicine FK,Conformed dimension key
+04_warehouse_data.csv,warehouse,8,GTIN14,text,,R,3 - Raw/staging only,N,-,Redundant with master
+04_warehouse_data.csv,warehouse,9,WarehouseID,text,,K,1 - Include in DWH,Y,dim_warehouse FK,Location
+04_warehouse_data.csv,warehouse,10,WarehouseGLN,text,,R,3 - Raw/staging only,N,-,Held in dim_warehouse (from delivery file)
+04_warehouse_data.csv,warehouse,11,WarehouseName,text,,R,3 - Raw/staging only,N,-,Held in dim_warehouse
+04_warehouse_data.csv,warehouse,12,StorageZoneID,text,,K,1 - Include in DWH,Y,dim_storage_zone FK,Links stock to IoT zone readings (lot -> zone -> excursion exposure)
+04_warehouse_data.csv,warehouse,13,StorageCondition,text,,R,3 - Raw/staging only,N,-,Derivable from zone type; used by DQ only
+04_warehouse_data.csv,warehouse,14,BatchExpiryDate,date (ISO),,K,1 - Include in DWH,Y,dim_lot.expiry_date,Lot attribute (not repeated in fact)
+04_warehouse_data.csv,warehouse,15,DaysToExpiry,integer,,X,2 - Include after transformation,Y,fact.days_to_expiry,Verified = expiry - snapshot date; kept as point-in-time measure for bucket filters
+04_warehouse_data.csv,warehouse,16,InventoryStatus,text,,K,1 - Include in DWH,Y,dim_inventory_flags,Available / Quarantined / Near expiry / Depleted / Expired
+04_warehouse_data.csv,warehouse,17,OpeningQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.opening_qty_packs,Flow reconciliation
+04_warehouse_data.csv,warehouse,18,ReceivedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.received_qty_packs,Inbound
+04_warehouse_data.csv,warehouse,19,PutawayQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.putaway_qty_packs,Putaway accuracy / dock-to-stock
+04_warehouse_data.csv,warehouse,20,QuarantineQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.quarantine_qty_packs,Unusable stock held for QA
+04_warehouse_data.csv,warehouse,21,AvailableQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.available_qty_packs,Sellable stock: the basis of stockout and DOI
+04_warehouse_data.csv,warehouse,22,ReservedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.reserved_qty_packs,Committed stock
+04_warehouse_data.csv,warehouse,23,PickedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.picked_qty_packs,Picking activity
+04_warehouse_data.csv,warehouse,24,ShippedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.shipped_qty_packs,Outbound = demand proxy for days-of-inventory
+04_warehouse_data.csv,warehouse,25,TransferInQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.transfer_in_qty_packs,Inter-warehouse movement (no counterpart id: cannot trace)
+04_warehouse_data.csv,warehouse,26,TransferOutQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.transfer_out_qty_packs,Inter-warehouse movement
+04_warehouse_data.csv,warehouse,27,DamagedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.damaged_qty_packs,Loss
+04_warehouse_data.csv,warehouse,28,ExpiredQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.expired_qty_packs,Expiry write-off
+04_warehouse_data.csv,warehouse,29,AdjustmentQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.adjustment_qty_packs,Stock adjustments
+04_warehouse_data.csv,warehouse,30,ClosingQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.closing_qty_packs,On-hand stock; verified identity with flows
+04_warehouse_data.csv,warehouse,31,StockoutFlag,text,,Q,5 - Investigate / keep as source-reported,Y,dim_inventory_flags,Lot-level and set only on a lot's last row: kept as source-reported; true stockout computed per medicine x warehouse x day
+04_warehouse_data.csv,warehouse,32,NearExpiryFlag,text,,Q,5 - Investigate / keep as source-reported,Y,dim_inventory_flags,"Verified = DaysToExpiry<=180 and closing>0; kept as reported, buckets recomputed"
+04_warehouse_data.csv,warehouse,33,FEFOComplianceFlag,text,,Q,5 - Investigate / keep as source-reported,Y,dim_inventory_flags,Unverifiable (no pick sequence; unrelated to observable allocation): kept as source-reported only
+04_warehouse_data.csv,warehouse,34,CycleCountPerformedFlag,text,,K,1 - Include in DWH,Y,dim_inventory_flags,Inventory accuracy programme
+04_warehouse_data.csv,warehouse,35,CycleCountVariancePacks,integer,,K,1 - Include in DWH,Y,fact.cycle_count_variance_packs,Inventory accuracy
+04_warehouse_data.csv,warehouse,36,DockToStockHours,decimal,,K,1 - Include in DWH,Y,fact.dock_to_stock_hours,Receiving efficiency (only on receipt rows)
+04_warehouse_data.csv,warehouse,37,OrderPickingAccuracyPct,decimal,,K,1 - Include in DWH,Y,fact.picking_accuracy_pct,Warehouse performance
+04_warehouse_data.csv,warehouse,38,AllocatedBinCapacityPacks,integer,,K,1 - Include in DWH,Y,fact.bin_capacity_packs,Space utilisation at lot level
+04_warehouse_data.csv,warehouse,39,WarehouseTotalCapacityPacks,integer,,X,2 - Include after transformation,Y,dim_warehouse.total_capacity_packs,Warehouse attribute: utilisation = stock / capacity
+04_warehouse_data.csv,warehouse,40,WarehouseActivityStatus,text,,K,1 - Include in DWH,Y,dim_inventory_flags,Operational context
+04_warehouse_data.csv,warehouse,41,SourceSystem,text,,R,3 - Raw/staging only,N,-,Constant (WMS_DAILY_SNAPSHOT)
+05_pharmacy_sales_data.csv,sales,1,SalesTransactionID,text,Y,K,1 - Include in DWH,Y,fact.sales_transaction_id,Business key (degenerate)
+05_pharmacy_sales_data.csv,sales,2,SalesDate,date (M/D/YYYY),,X,2 - Include after transformation,Y,fact.sales_date_key,Text M/D/YYYY parsed to a real date
+05_pharmacy_sales_data.csv,sales,3,SalesTimestampUTC,timestamp UTC,,K,1 - Include in DWH,Y,fact.sales_ts,Time-of-day analysis; verified to match SalesDate
+05_pharmacy_sales_data.csv,sales,4,SalesChannel,text,,X,2 - Include after transformation,Y,dim_channel,Combined with PharmacyType to derive Retail/Hospital/E-commerce
+05_pharmacy_sales_data.csv,sales,5,PharmacyID,text,,K,1 - Include in DWH,Y,dim_pharmacy FK,Point of sale
+05_pharmacy_sales_data.csv,sales,6,PharmacyGLN,text,,E,4 - Exclude from analytics (raw only),N,-,Corrupted by Excel (9.506E+11); real value recovered from reference file into dim_pharmacy
+05_pharmacy_sales_data.csv,sales,7,PharmacyName,text,,X,2 - Include after transformation,Y,dim_pharmacy.pharmacy_name,Attribute of pharmacy dim
+05_pharmacy_sales_data.csv,sales,8,PharmacyType,text,,X,2 - Include after transformation,Y,dim_pharmacy.pharmacy_type,Chain / Independent / Hospital; drives channel
+05_pharmacy_sales_data.csv,sales,9,HospitalID,text,,X,2 - Include after transformation,Y,dim_pharmacy.hospital_id,Links hospital pharmacies to dim_hospital (NULL for retail)
+05_pharmacy_sales_data.csv,sales,10,PharmacyCity,text,,X,2 - Include after transformation,Y,dim_pharmacy.city,Attribute of pharmacy dim
+05_pharmacy_sales_data.csv,sales,11,PharmacyState,text,,X,2 - Include after transformation,Y,dim_pharmacy.state,Regional analysis
+05_pharmacy_sales_data.csv,sales,12,CountryCode,text,,E,4 - Exclude from analytics (raw only),N,-,Constant US
+05_pharmacy_sales_data.csv,sales,13,PharmacyOrderID,text,,K,1 - Include in DWH,Y,fact.pharmacy_order_id,Degenerate: groups sales lines of one replenishment order
+05_pharmacy_sales_data.csv,sales,14,PharmacyDeliveryID,text,,K,1 - Include in DWH,Y,fact.pharmacy_delivery_id,FK to fact_pharmacy_delivery (delivery attributes live there)
+05_pharmacy_sales_data.csv,sales,15,PharmacyDeliveryDate,date (M/D/YYYY),,X,2 - Include after transformation,Y,fact_pharmacy_delivery.date_key,Delivery attribute: moved to delivery fact (repeated on every sales line)
+05_pharmacy_sales_data.csv,sales,16,DeliveryQuantityPacks,integer,,X,2 - Include after transformation,Y,fact_pharmacy_delivery.delivery_qty_packs,Delivery measure repeated on every sales line: summing it here inflates by 132x
+05_pharmacy_sales_data.csv,sales,17,DeliveryOTIFFlag,text,,X,2 - Include after transformation,Y,fact_pharmacy_delivery.otif_flag,Delivery attribute: moved to delivery fact
+05_pharmacy_sales_data.csv,sales,18,WarehouseLotID,text,,K,1 - Include in DWH,Y,dim_lot FK,Sale -> lot -> batch -> manufacturing traceability
+05_pharmacy_sales_data.csv,sales,19,SourceWarehouseID,text,,E,4 - Exclude from analytics (raw only),N,-,Derivable from the lot; used by DQ only
+05_pharmacy_sales_data.csv,sales,20,ProductionBatchID,text,,K,1 - Include in DWH,Y,dim_batch FK,Batch traceability (affected-batch -> sold analysis)
+05_pharmacy_sales_data.csv,sales,21,MedicineID,text,,K,1 - Include in DWH,Y,dim_medicine FK,Conformed dimension key
+05_pharmacy_sales_data.csv,sales,22,GTIN14,text,,E,4 - Exclude from analytics (raw only),N,-,Corrupted by Excel (9.506E+12): recovered from dim_medicine
+05_pharmacy_sales_data.csv,sales,23,DiseaseCategory,text,,E,4 - Exclude from analytics (raw only),N,-,Redundant with dim_medicine
+05_pharmacy_sales_data.csv,sales,24,GenericName,text,,E,4 - Exclude from analytics (raw only),N,-,Redundant with dim_medicine; DQ cross-check only
+05_pharmacy_sales_data.csv,sales,25,BatchExpiryDate,date (M/D/YYYY),,E,4 - Exclude from analytics (raw only),N,-,Redundant with dim_batch; DQ cross-check only
+05_pharmacy_sales_data.csv,sales,26,DaysToExpiryAtSale,integer,,K,1 - Include in DWH,Y,fact.days_to_expiry_at_sale,Verified = expiry - sale date: measures selling close to expiry
+05_pharmacy_sales_data.csv,sales,27,QuantitySoldPacks,integer,,K,1 - Include in DWH,Y,fact.qty_sold_packs,Volume
+05_pharmacy_sales_data.csv,sales,28,UnitRetailPriceUSD,decimal,,K,1 - Include in DWH,Y,fact.unit_retail_price_usd,Equals master RRP in 100% of rows
+05_pharmacy_sales_data.csv,sales,29,GrossSalesAmountUSD,decimal,,K,1 - Include in DWH,Y,fact.gross_sales_usd,Revenue before discount
+05_pharmacy_sales_data.csv,sales,30,DiscountAmountUSD,decimal,,K,1 - Include in DWH,Y,fact.discount_usd,Promotion effectiveness
+05_pharmacy_sales_data.csv,sales,31,NetSalesAmountUSD,decimal,,K,1 - Include in DWH,Y,fact.net_sales_usd,Primary revenue measure
+05_pharmacy_sales_data.csv,sales,32,SalesTaxUSD,decimal,,K,1 - Include in DWH,Y,fact.sales_tax_usd,Excluded from revenue
+05_pharmacy_sales_data.csv,sales,33,CostOfGoodsSoldUSD,decimal,,K,1 - Include in DWH,Y,fact.cogs_usd,Equals wholesale price x qty: margin is retail margin over wholesale
+05_pharmacy_sales_data.csv,sales,34,GrossMarginUSD,decimal,,K,1 - Include in DWH,Y,fact.gross_margin_usd,Verified = net - COGS
+05_pharmacy_sales_data.csv,sales,35,PromotionCode,text,,X,2 - Include after transformation,Y,dim_sales_profile,Literal 'None' recoded to 'No promotion'
+05_pharmacy_sales_data.csv,sales,36,PrescriptionRequiredFlag,text,,K,1 - Include in DWH,Y,dim_sales_profile,Rx mix
+05_pharmacy_sales_data.csv,sales,37,PrescriptionID,text,,R,3 - Raw/staging only,N,-,Unique per sale (500k distinct): no analytic grouping value; patient-linked in real life
+05_pharmacy_sales_data.csv,sales,38,CustomerSegment,text,,K,1 - Include in DWH,Y,dim_sales_profile,Demand segmentation
+05_pharmacy_sales_data.csv,sales,39,PayerType,text,,K,1 - Include in DWH,Y,dim_sales_profile,Payer mix
+05_pharmacy_sales_data.csv,sales,40,PaymentMethod,text,,K,1 - Include in DWH,Y,dim_sales_profile,Payment mix
+05_pharmacy_sales_data.csv,sales,41,EcommerceDeliveryStatus,text,,K,1 - Include in DWH,Y,dim_sales_profile,Needed to separate 'Returned to sender' from realised revenue
+05_pharmacy_sales_data.csv,sales,42,ReturnFlag,text,,K,1 - Include in DWH,Y,dim_sales_profile,Return indicator
+05_pharmacy_sales_data.csv,sales,43,ReturnedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.returned_qty_packs,Returned volume
+05_pharmacy_sales_data.csv,sales,44,SaleStatus,text,,K,1 - Include in DWH,Y,dim_sales_profile,Completed / Partially returned
+05_pharmacy_sales_data.csv,sales,45,SourceSystem,text,,R,3 - Raw/staging only,N,-,Constant per channel: already captured by dim_channel
+06_hospital_demand_data.csv,hospital,1,HospitalDemandRecordID,text,Y,K,1 - Include in DWH,Y,fact.hospital_demand_record_id,Business key (degenerate)
+06_hospital_demand_data.csv,hospital,2,DemandMonth,date (ISO),,K,1 - Include in DWH,Y,fact.month_date_key,First day of month: grain of the fact
+06_hospital_demand_data.csv,hospital,3,HospitalID,text,,K,1 - Include in DWH,Y,dim_hospital FK,Conformed dimension key
+06_hospital_demand_data.csv,hospital,4,HospitalGLN,text,,X,2 - Include after transformation,Y,dim_hospital.gln,Attribute of hospital dim
+06_hospital_demand_data.csv,hospital,5,HospitalName,text,,X,2 - Include after transformation,Y,dim_hospital.hospital_name,Attribute of hospital dim
+06_hospital_demand_data.csv,hospital,6,HospitalType,text,,X,2 - Include after transformation,Y,dim_hospital.hospital_type,Peer-group comparison
+06_hospital_demand_data.csv,hospital,7,HospitalPharmacyID,text,,X,2 - Include after transformation,Y,dim_hospital.pharmacy_id,Joins hospital to its pharmacy in sales
+06_hospital_demand_data.csv,hospital,8,City,text,,X,2 - Include after transformation,Y,dim_hospital.city,Attribute of hospital dim
+06_hospital_demand_data.csv,hospital,9,State,text,,X,2 - Include after transformation,Y,dim_hospital.state,Drives hospital -> warehouse region mapping
+06_hospital_demand_data.csv,hospital,10,CountryCode,text,,R,3 - Raw/staging only,N,-,Constant US
+06_hospital_demand_data.csv,hospital,11,LicensedBeds,integer,,X,2 - Include after transformation,Y,dim_hospital.licensed_beds,Normalises demand per bed (SCD2)
+06_hospital_demand_data.csv,hospital,12,ICUBeds,integer,,X,2 - Include after transformation,Y,dim_hospital.icu_beds,Critical-care demand driver (SCD2)
+06_hospital_demand_data.csv,hospital,13,AverageOccupancyRatePct,integer,,X,2 - Include after transformation,Y,dim_hospital.avg_occupancy_pct,Demand driver (SCD2)
+06_hospital_demand_data.csv,hospital,14,TraumaLevel,text,,X,2 - Include after transformation,Y,dim_hospital.trauma_level,Literal 'None' recoded to 'Not a trauma centre'
+06_hospital_demand_data.csv,hospital,15,CatchmentPopulation,integer,,X,2 - Include after transformation,Y,dim_hospital.catchment_population,Demand per capita
+06_hospital_demand_data.csv,hospital,16,MedicineID,text,,K,1 - Include in DWH,Y,dim_medicine FK,Conformed dimension key
+06_hospital_demand_data.csv,hospital,17,GTIN14,text,,R,3 - Raw/staging only,N,-,Redundant with master
+06_hospital_demand_data.csv,hospital,18,GenericName,text,,R,3 - Raw/staging only,N,-,Redundant with master
+06_hospital_demand_data.csv,hospital,19,DiseaseCategory,text,,R,3 - Raw/staging only,N,-,Redundant with master
+06_hospital_demand_data.csv,hospital,20,ICD10Category,text,,R,3 - Raw/staging only,N,-,Redundant with master
+06_hospital_demand_data.csv,hospital,21,EstimatedDiseaseCases,integer,,Q,5 - Investigate / keep as source-reported,Y,fact.est_disease_cases,Likely disease-level repeated per medicine: stored but treated as NON-additive
+06_hospital_demand_data.csv,hospital,22,DiseaseRelatedAdmissions,integer,,Q,5 - Investigate / keep as source-reported,Y,fact.disease_admissions,Likely disease-level repeated per medicine: NON-additive
+06_hospital_demand_data.csv,hospital,23,OutpatientEncounters,integer,,Q,5 - Investigate / keep as source-reported,Y,fact.outpatient_encounters,Likely disease-level repeated per medicine: NON-additive
+06_hospital_demand_data.csv,hospital,24,ForecastDemandPacks,integer,,K,1 - Include in DWH,Y,fact.forecast_demand_packs,Forecast accuracy
+06_hospital_demand_data.csv,hospital,25,RequestedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.requested_qty_packs,Demand signal sent to supply chain
+06_hospital_demand_data.csv,hospital,26,ApprovedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.approved_qty_packs,Approval stage
+06_hospital_demand_data.csv,hospital,27,ReceivedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.received_qty_packs,Supply actually received
+06_hospital_demand_data.csv,hospital,28,EmergencyRequestQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.emergency_qty_packs,Demand volatility signal
+06_hospital_demand_data.csv,hospital,29,OpeningStockPacks,integer,,K,1 - Include in DWH,Y,fact.opening_stock_packs,Semi-additive stock measure
+06_hospital_demand_data.csv,hospital,30,DispensedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.dispensed_qty_packs,Stock identity uses dispensed (not consumed)
+06_hospital_demand_data.csv,hospital,31,ConsumedQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.consumed_qty_packs,Actual consumption: comparator for forecast
+06_hospital_demand_data.csv,hospital,32,WastageQuantityPacks,integer,,K,1 - Include in DWH,Y,fact.wastage_qty_packs,Expiry/handling waste at hospital
+06_hospital_demand_data.csv,hospital,33,ClosingStockPacks,integer,,K,1 - Include in DWH,Y,fact.closing_stock_packs,Semi-additive stock measure
+06_hospital_demand_data.csv,hospital,34,UnfulfilledDemandPacks,integer,,K,1 - Include in DWH,Y,fact.unfulfilled_demand_packs,"Unmet demand (sparse: 83 of 27,216 rows)"
+06_hospital_demand_data.csv,hospital,35,StockoutDays,integer,,K,1 - Include in DWH,Y,fact.stockout_days,Stockout duration
+06_hospital_demand_data.csv,hospital,36,ServiceLevelPct,decimal,,Q,5 - Investigate / keep as source-reported,Y,fact.service_level_pct_reported,"Source-reported; formula not reproducible, own fill-rate KPI computed"
+06_hospital_demand_data.csv,hospital,37,MedicationRequestStatus,text,,K,1 - Include in DWH,Y,dim_demand_status,Completed / Partially fulfilled (junk dim)
+06_hospital_demand_data.csv,hospital,38,FormularyStatus,text,,K,1 - Include in DWH,Y,dim_demand_status,Formulary / Restricted / Non-formulary (junk dim)
+06_hospital_demand_data.csv,hospital,39,AverageLeadTimeDays,integer,,K,1 - Include in DWH,Y,fact.avg_lead_time_days,Hospital-side replenishment lead time
+06_hospital_demand_data.csv,hospital,40,DemandTrendIndex,decimal,,Q,5 - Investigate / keep as source-reported,Y,fact.demand_trend_index,Synthetic seasonality index with unclear baseline: kept non-additive for seasonality views
+06_hospital_demand_data.csv,hospital,41,SourceSystem,text,,R,3 - Raw/staging only,N,-,Constant
+07_iot_streaming_data.csv,iot,1,SensorReadingID,text,Y,K,1 - Include in DWH,Y,fact.sensor_reading_id,Business key (degenerate)
+07_iot_streaming_data.csv,iot,2,DeviceID,text,,K,1 - Include in DWH,Y,dim_device.device_id,Device health and reading attribution
+07_iot_streaming_data.csv,iot,3,DeviceType,text,,K,1 - Include in DWH,Y,dim_device.device_type,Warehouse logger vs multi-sensor GPS logger
+07_iot_streaming_data.csv,iot,4,AssetType,text,,K,1 - Include in DWH,Y,dim_device.asset_type,WarehouseZone vs Shipment
+07_iot_streaming_data.csv,iot,5,ShipmentID,text,,K,1 - Include in DWH,Y,dim_shipment FK,"In-transit link to shipments, lots and batches"
+07_iot_streaming_data.csv,iot,6,SSCC18,text,,R,3 - Raw/staging only,N,-,Redundant with dim_shipment; CSV value is a text with a leading zero
+07_iot_streaming_data.csv,iot,7,WarehouseID,text,,K,1 - Include in DWH,Y,dim_warehouse FK,Warehouse monitoring
+07_iot_streaming_data.csv,iot,8,StorageZoneID,text,,K,1 - Include in DWH,Y,dim_storage_zone FK,Zone-level monitoring; link to lots stored there
+07_iot_streaming_data.csv,iot,9,EventTimestampUTC,timestamp UTC,,K,1 - Include in DWH,Y,fact.event_ts,True event time: basis of exposure duration
+07_iot_streaming_data.csv,iot,10,IngestionTimestampUTC,timestamp UTC,,K,1 - Include in DWH,Y,fact.ingestion_ts,End-to-end latency metric
+07_iot_streaming_data.csv,iot,11,EventSequenceNumber,integer,,R,3 - Raw/staging only,N,-,Ordering/dedup aid used in staging only
+07_iot_streaming_data.csv,iot,12,TemperatureC,decimal,,K,1 - Include in DWH,Y,fact.temperature_c,Core measure
+07_iot_streaming_data.csv,iot,13,RelativeHumidityPct,decimal,,K,1 - Include in DWH,Y,fact.humidity_pct,Core measure
+07_iot_streaming_data.csv,iot,14,Latitude,decimal,,K,1 - Include in DWH,Y,fact.latitude,In-transit position (zones have fixed coordinates)
+07_iot_streaming_data.csv,iot,15,Longitude,decimal,,K,1 - Include in DWH,Y,fact.longitude,In-transit position
+07_iot_streaming_data.csv,iot,16,DoorOpenFlag,text,,K,1 - Include in DWH,Y,dim_reading_status,Door-open handling indicator
+07_iot_streaming_data.csv,iot,17,ShockG,decimal,,K,1 - Include in DWH,Y,fact.shock_g,Handling shock: threshold 2.5 g inferred from source flag
+07_iot_streaming_data.csv,iot,18,BatteryLevelPct,decimal,,K,1 - Include in DWH,Y,fact.battery_pct,Device health (monitoring reliability)
+07_iot_streaming_data.csv,iot,19,SignalStrengthDbm,integer,,R,3 - Raw/staging only,N,-,"Network diagnostic, no supply-chain analytic value"
+07_iot_streaming_data.csv,iot,20,StorageMinTempC,integer,,X,2 - Include after transformation,Y,-,Thresholds are recomputed from dim_medicine/zone; source values used for reconciliation
+07_iot_streaming_data.csv,iot,21,StorageMaxTempC,integer,,X,2 - Include after transformation,Y,-,As above
+07_iot_streaming_data.csv,iot,22,MaxHumidityPct,integer,,X,2 - Include after transformation,Y,-,As above
+07_iot_streaming_data.csv,iot,23,TemperatureBreachFlag,text,,Q,5 - Investigate / keep as source-reported,Y,dim_reading_status,Source-reported; recomputed and reconciled (100% match)
+07_iot_streaming_data.csv,iot,24,HumidityBreachFlag,text,,Q,5 - Investigate / keep as source-reported,Y,dim_reading_status,Source-reported; recomputed and reconciled (100% match)
+07_iot_streaming_data.csv,iot,25,ThresholdBreachFlag,text,,Q,5 - Investigate / keep as source-reported,Y,dim_reading_status,Source-reported: includes shock > 2.5 g (undocumented)
+07_iot_streaming_data.csv,iot,26,AlertSeverity,text,,K,1 - Include in DWH,Y,dim_reading_status,Normal / Warning / Critical
+07_iot_streaming_data.csv,iot,27,ReadingQuality,text,,K,1 - Include in DWH,Y,dim_reading_status,Valid / Suspect: suspect readings must not confirm excursions
+07_iot_streaming_data.csv,iot,28,DataLatencySeconds,integer,,K,1 - Include in DWH,Y,fact.latency_s,Pipeline latency / late-arrival monitoring
+07_iot_streaming_data.csv,iot,29,LateArrivalFlag,text,,K,1 - Include in DWH,Y,dim_reading_status,Late-arriving data indicator
+07_iot_streaming_data.csv,iot,30,SourceStream,text,,R,3 - Raw/staging only,N,-,Topic name; implied by AssetType
