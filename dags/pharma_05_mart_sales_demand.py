@@ -24,7 +24,8 @@ with DAG(
 
         files = [
             "00_common_phase1.sql",
-            "10_sales_demand.sql"
+            "10_sales_demand.sql",
+            "11_sdi_serving.sql"
         ]
 
         return build_warehouse.build_marts(files=files)
@@ -37,7 +38,9 @@ with DAG(
         tables = [
             "mart.sales_monthly",
             "mart.hospital_demand_monthly",
-            "mart.medicine_velocity"
+            "mart.medicine_velocity",
+            "mart.sdi_sales",
+            "mart.sdi_demand"
         ]
 
         connection = duckdb.connect(
