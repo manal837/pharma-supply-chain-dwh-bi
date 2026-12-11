@@ -1,88 +1,114 @@
-# Architecture, grains, lineage
+﻿# PharmaLens - Inventory, Expiry and Replenishment Intelligence
 
-## Milestone 1 implementation scope
+## Milestone 3 scope
 
-This document describes the architecture of the full pharmaceutical supply-chain DWH project.
+This milestone extends the existing pharmaceutical data warehouse to support inventory management, stockout prevention, expiry monitoring and replenishment planning.
 
-The Milestone 1 submission includes:
-- Synthetic pharmaceutical data generation and ingestion.
-- Batch ingestion and simulated IoT streaming.
-- Data quality validation, quarantine, and staging.
-- PostgreSQL ODS and DuckDB dimensional warehouse construction.
-- Sales and hospital demand data mart.
-- Milestone 1 analytics SQL queries and validation tests.
-- Airflow orchestration through DAGs pharma_01_generate_data to pharma_05_mart_sales_demand.
+The implementation includes:
+- Daily-grain warehouse inventory snapshots.
+- Medicine and warehouse-level stock health classification.
+- Inventory valuation and stockout risk calculations.
+- Recommended replenishment quantities and costs.
+- Near-expiry financial exposure.
+- Warehouse capacity utilisation.
+- Monthly FEFO compliance proxy.
+- Power BI inventory dashboard.
+- March and April 2026 incremental refresh demonstrations.
 
-Inventory, cold-chain, enterprise drill-across, additional monitoring DAGs, and BI dashboard implementation are outside the Milestone 1 submission scope. Their descriptions in this document represent the wider project architecture, not additional Milestone 1 deliverables.
+The sales and demand infrastructure from previous milestones is retained as a shared pipeline dependency. Cold-chain excursion analytics and enterprise drill-across are outside this submission's analytical scope.
 
+## Architecture
 
-## Layers (what each is responsible for)
 ```mermaid
-flowchart LR
-  A[Source files<br/>CSV / XLSX / API / IoT stream] --> B[Landing zone<br/>immutable files + sha256]
-  B --> C[(PostgreSQL ODS)]
-  subgraph C[PostgreSQL ODS]
-    C1[raw.* verbatim TEXT + audit metadata] --> C2[stg.* typed VALID rows]
-    C1 --> C3[quarantine.rejected_records]
-    C4[meta.* batch_log, dq_results, stream_log, query_log, refresh_log, kpi_history]
-  end
-  C2 -->|watermark COPY| D[(DuckDB warehouse)]
-  subgraph D[DuckDB]
-    D1[dwh.dim_* conformed + SCD2 + junk] --> D2[dwh.fact_* fixed grains]
-    D2 --> D3[mart.* Phase 1-3 marts]
-    D3 --> D4[mart.enterprise_* drill-across]
-  end
-  D --> E[serving copy atomic swap] --> F[BI: Superset / Grafana]
-  C4 --> G[Observability dashboard]
-  H[Airflow DAGs] -.orchestrates.-> B & C & D & E
+flowchart TD
+    A[Pharmaceutical source CSV files] --> B[Landing zone]
+    B --> C[PostgreSQL raw layer]
+    C --> D[Validated staging layer]
+    C --> E[Quarantine and audit records]
+    D --> F[DuckDB dimensional warehouse]
+    F --> G[Inventory data mart]
+    G --> H[Inventory BI serving tables]
+    H --> I[Read-only DuckDB serving database]
+    I --> J[Power BI inventory dashboard]
+    K[Apache Airflow] -. Orchestrates .-> B
+    K -. Orchestrates .-> F
+    K -. Orchestrates .-> G
+    K -. Orchestrates .-> H
 ```
-| Layer | Responsibility | Never does |
+
+## Data layers
+
+| Layer | Responsibility |
+|---|---|
+| Landing | Preserve incoming source files and file-level metadata |
+| Raw | Store original records with ingestion metadata |
+| Staging | Type, clean and validate source records |
+| Quarantine | Retain rejected records and validation reasons |
+| Warehouse | Store conformed dimensions and facts |
+| Inventory mart | Calculate inventory, expiry and replenishment measures |
+| Serving | Publish a separate read-only database for BI consumption |
+| Power BI | Present managerial KPIs and interactive analytical visuals |
+
+## Inventory source lineage
+
+| Source | Warehouse destination |
+|---|---|
+| Medicine master | dim_medicine |
+| Manufacturing data | fact_manufacturing, dim_batch |
+| Manufacturer delivery data | fact_manufacturer_delivery, dim_shipment |
+| Warehouse data | fact_inventory_snapshot, dim_lot, dim_warehouse, dim_inventory_flags |
+
+## Fact grains
+
+| Fact | Grain | Fact type |
 |---|---|---|
-| Landing | Hold files exactly as received; dedupe by sha256 | Modify files |
-| raw | Every source row verbatim (all TEXT) + file, batch, row number, ingest time, md5 record hash | Clean or type data |
-| stg | Typed, validated rows; analytic columns only (decision K/X/Q in the data dictionary) | Hold rejected rows |
-| quarantine | Rejected rows + all rule names + raw JSON; statuses OPEN/RESOLVED with audit note | Delete anything |
-| dwh | Conformed dimensions (SCD2 for medicine, hospital), facts at the true source grain, junk dims | Join facts to facts |
-| mart | Pre-aggregated, rebuilt from append-only facts each refresh | Hold the only copy of any data |
-| serving | Read-only copy for BI (DuckDB has one writer) swapped atomically | Accept writes |
+| fact_manufacturing | Production batch or order | Accumulating snapshot |
+| fact_manufacturer_delivery | Shipment line | Transaction |
+| fact_inventory_snapshot | Warehouse lot per snapshot date | Periodic snapshot |
 
-## Fact grains (declared before columns)
-| Fact | Grain | Type | Rows |
-|---|---|---|---|
-| fact_pharmacy_sales | one sales line (SalesTransactionID) | transaction | 518,976 |
-| fact_pharmacy_delivery | one PharmacyDeliveryID | transaction | 3,929 (de-duplicated from the sales feed: **delivery attributes repeat on every sales line in the source, 132x**) |
-| fact_hospital_demand | hospital x medicine x month | periodic snapshot (stock semi-additive) | 28,728 |
-| fact_manufacturing | one production batch / order | accumulating snapshot (order→start→complete→QC→release) | 596 |
-| fact_manufacturer_delivery | shipment line | transaction with 3 dates | 1,061 |
-| fact_inventory_snapshot | lot x day | periodic snapshot (closing = semi-additive) | 121,469 |
-| fact_iot_reading | one device reading | transaction | 310,553 |
-| mart.agg_inventory_position *(derived)* | date x medicine x warehouse, zero-filled | periodic snapshot | 279,358 |
-| mart.fact_excursion *(derived)* | consecutive confirmed-breach readings of one device | event | |
-| mart.batch_excursion_exposure *(derived)* | excursion x lot/batch | bridge (ESTIMATE) | |
+Inventory balances are semi-additive. They can be aggregated across medicines, lots and warehouses on the same date but must not be summed across historical snapshot dates.
 
-## Conformed dimensions used across marts
-| Dimension | Sales | Hospital | Mfg | Delivery | Inventory | IoT |
-|---|---|---|---|---|---|---|
-| dim_date (role-playing) | sale | demand month | 7 dates | 3 dates | snapshot | event |
-| dim_medicine (SCD2) | x | x | x | x | x | via shipment/zone thresholds |
-| dim_batch / dim_lot | x | | batch | | x | via bridge |
-| dim_warehouse / dim_storage_zone | via lot | via state→warehouse seed | | x | x | x |
-| dim_hospital (SCD2) | via pharmacy | x | | | | |
-| dim_shipment / dim_carrier / dim_plant | | | plant | x | via lot | x |
-Junk dimensions: sales_profile, inventory_flags, delivery_outcome, reading_status, mfg_context, demand_status.
-Not built (no evidence in the data): Dim_Vehicle, Dim_Customer, Dim_Supplier, separate Dim_TherapeuticClass (hierarchy inside dim_medicine).
+## Inventory mart
 
-## Lineage (source → target)
-| Source | Lands in | Feeds |
+Implemented in marts/20_inventory.sql.
+
+| Table | Grain | Purpose |
 |---|---|---|
-| 01 master | raw/stg.master | dim_medicine (SCD2) |
-| 02 manufacturing | raw/stg.manufacturing | dim_batch, fact_manufacturing, dim_mfg_context |
-| 03 delivery | raw/stg.delivery | dim_plant, dim_warehouse, dim_carrier, dim_shipment, fact_manufacturer_delivery, dim_delivery_outcome |
-| 04 warehouse | raw/stg.warehouse | dim_lot, dim_storage_zone, fact_inventory_snapshot, dim_inventory_flags |
-| 05 sales | raw/stg.sales | dim_pharmacy (+GLN from reference), dim_channel (derived), fact_pharmacy_sales, **fact_pharmacy_delivery**, dim_sales_profile |
-| 06 hospital | raw/stg.hospital | dim_hospital (SCD2), fact_hospital_demand, dim_demand_status |
-| 07 IoT | raw/stg.iot | dim_device, fact_iot_reading, dim_reading_status, dim_storage_zone coordinates |
-| Pharma_Supply_Chain_Source_Data.xlsx | (reference only) | data/reference/pharmacy_gln.csv |
+| agg_inventory_position | Date, medicine, warehouse | Historical stock positions and outbound demand |
+| inventory_current | Latest warehouse lot | Current inventory and expiry exposure |
+| stock_health | Latest medicine and warehouse | Stock status and replenishment |
+| warehouse_utilization_daily | Date and warehouse | Storage capacity utilisation |
+| fefo_check_monthly | Month and warehouse | FEFO proxy performance |
+| supply_flow_monthly | Month and medicine | Production, delivery and warehouse movement |
+| plant_performance_monthly | Month and plant | Manufacturing performance |
 
-## Cross-mart (drill-across) rule
-Each fact is aggregated to the shared grain in its own CTE, then joined on conformed keys. `tests/test_warehouse.py` proves the enterprise table totals equal the fact totals (no multiplication).
+## BI serving layer
+
+Implemented in marts/21_inventory_serving.sql.
+
+| Serving table | Purpose |
+|---|---|
+| iri_stock_health | Stock health, risk and replenishment |
+| iri_expiry | Lot-level expiry and shelf-life exposure |
+| iri_fefo | Monthly warehouse FEFO performance |
+| iri_inventory_history | Historical inventory positions |
+| iri_warehouse_capacity | Warehouse capacity and utilisation |
+| iri_supply_flow | Monthly supply movement |
+
+The serving database is published through bi/refresh_serving.py and consumed by Power BI through a read-only DuckDB ODBC connection.
+
+## Airflow execution
+
+The March and April refreshes were executed sequentially:
+
+1. pharma_01_generate_data
+2. pharma_02_batch_ingest
+3. pharma_04_build_warehouse
+4. pharma_05_mart_sales_demand
+5. pharma_06_mart_inventory
+
+The inventory DAG builds the inventory mart, validates its outputs and publishes the BI serving database.
+
+Sequential execution prevents concurrent DuckDB writers.
+
+Daily snapshot grain is implemented. Automatic daily scheduling and physical snapshot-date partitioning remain future engineering improvements.

@@ -1,44 +1,68 @@
-# Data quality report
+﻿# Inventory data quality and validation report
 
-Quality % = valid rows / new (non-duplicate) raw rows. Alert threshold: 99.0%.
+## Validation approach
 
-## Load summary
-| domain        |   loads |   rows_processed |   valid_rows |   rejected_rows |   duplicate_rows |   warning_rows |   quality_pct |
-|:--------------|--------:|-----------------:|-------------:|----------------:|-----------------:|---------------:|--------------:|
-| delivery      |       3 |             1061 |         1061 |               0 |                0 |              0 |           100 |
-| hospital      |       3 |            28728 |        28728 |               0 |                0 |              0 |           100 |
-| iot           |      49 |           310553 |       310553 |               0 |                0 |              0 |           100 |
-| manufacturing |       3 |              596 |          596 |               0 |                0 |              0 |           100 |
-| master        |       2 |               65 |           65 |               0 |                0 |              0 |           100 |
-| sales         |       3 |           518976 |       518976 |               0 |                0 |              0 |           100 |
-| warehouse     |       3 |           121469 |       121469 |               0 |                0 |              0 |           100 |
+Inventory data passes through the existing raw, staging and quarantine architecture before dimensional warehouse construction.
 
-## Rules evaluated per domain
-| domain        |   rules_evaluated |
-|:--------------|------------------:|
-| delivery      |                20 |
-| hospital      |                12 |
-| iot           |                13 |
-| manufacturing |                17 |
-| master        |                13 |
-| sales         |                21 |
-| warehouse     |                17 |
+The inventory implementation adds reconciliation and consistency checks across the warehouse facts, inventory mart and BI serving layer.
 
-## Top rejection reasons (quarantine)
-_No rejected records._
+## Inventory validation results
 
-## Rules with failures (reject + warning)
-_No rule produced a failure._
+The following checks passed during inventory implementation validation.
 
-## Missing values (columns with nulls)
-| domain        | column_name             |   null_count |   rows_checked |   null_pct |
-|:--------------|:------------------------|-------------:|---------------:|-----------:|
-| sales         | HospitalID              |       405534 |         518976 |      78.14 |
-| iot           | ShipmentID              |       221760 |         310553 |      71.41 |
-| warehouse     | DockToStockHours        |       120409 |         121469 |      99.13 |
-| iot           | WarehouseID             |        88793 |         310553 |      28.59 |
-| iot           | StorageZoneID           |        88793 |         310553 |      28.59 |
-| warehouse     | OrderPickingAccuracyPct |         2202 |         121469 |       1.81 |
-| manufacturing | CostPerReleasedPackUSD  |            6 |            596 |       1.01 |
+| Check | Expected result | Status |
+|---|---|---|
+| Inventory value reconciliation | Latest inventory fact and stock health values agree | PASS |
+| Expiry value reconciliation | Current lot and inventory exposure values reconcile | PASS |
+| FEFO denominator validation | Eligible lot-days reconcile with compliant and violation lot-days | PASS |
+| Replenishment quantity validation | Recommended quantities are non-negative | PASS |
+| Stock health grain uniqueness | One record per medicine and warehouse | PASS |
+| Historical inventory grain uniqueness | One record per date, medicine and warehouse | PASS |
+| Expiry exposure monotonicity | 30-day exposure <= 60-day exposure <= 90-day exposure | PASS |
+| Expired inventory exclusion | Already expired lots excluded from upcoming expiry exposure | PASS |
 
-_Note: 'None' text values are legitimate categories and are not counted as missing._
+## April 2026 inventory reconciliation
+
+| Metric | Validated result |
+|---|---:|
+| Inventory fact records | 132,225 |
+| Latest inventory value | $2,631,767.37 |
+| Active positions | 195 |
+| Risk positions | 79 |
+| Stockout positions | 47 |
+| Recommended replenishment packs | 307,207 |
+| Recommended replenishment cost | $554,140.93 |
+| Cumulative FEFO eligible lot-days | 32,868 |
+| Cumulative FEFO compliant lot-days | 16,040 |
+| Cumulative FEFO compliance proxy | 48.80% |
+| April FEFO compliance proxy | 45.37% |
+| Warehouse on-hand packs | 975,653 |
+| Warehouse capacity packs | 4,030,000 |
+| Overall warehouse utilisation | 24.21% |
+
+## Expiry reconciliation
+
+| Non-overlapping expiry window | Financial exposure |
+|---|---:|
+| 0-30 days | $0.00 |
+| 31-60 days | $9,646.35 |
+| 61-90 days | $3,412.09 |
+| Total within 90 days | $13,058.45 |
+
+Minor differences of one cent may occur when separately rounded expiry windows are added.
+
+## Historical source quality
+
+The earlier February source-quality report recorded 121,469 valid warehouse rows, with no rejected warehouse rows in that report.
+
+This historical result must not be interpreted as a newly measured April ingestion-quality percentage.
+
+## Evidence
+
+- analytics/inventory_refresh_evidence.py
+- documentation/inventory_evidence/00_baseline.txt
+- documentation/inventory_evidence/01_march_refresh.txt
+- documentation/inventory_evidence/02_april_refresh.txt
+- dags/pharma_06_mart_inventory.py
+
+The checks above summarize the demonstrated inventory validation. They do not imply that every possible data defect or operational inventory issue has been eliminated.
