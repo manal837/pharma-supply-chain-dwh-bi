@@ -46,8 +46,3 @@ Business Intelligence
 2. Inventory & Replenishment
 3. Traceability & Cold Chain
 4. Enterprise Fact Constellation
-
-## Project Status
-
-Currently setting up the project environment
-and performing initial dataset exploration.
