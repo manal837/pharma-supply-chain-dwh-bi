@@ -1,0 +1,16 @@
+
+--- INVENTORY SNAPSHOT COVERAGE ---
+first_snapshot latest_snapshot  snapshot_days  total_records
+    2023-01-23      2026-03-31           1164         126819
+
+--- INVENTORY HEALTH ---
+reporting_date  inventory_value  active_positions  risk_positions  risk_rate_pct  stockouts  overstock_value  replenishment_packs  replenishment_cost
+    2026-03-31       2360712.81             195.0            89.0          45.64       49.0       1237092.13             311796.0           574015.55
+
+--- EXPIRY EXPOSURE ---
+ exposure_30d  exposure_60d  exposure_90d  packs_at_risk  shelf_life_violations
+      2233.95       2233.95      17592.92         1533.0                    7.0
+
+--- FEFO PERFORMANCE ---
+ eligible_lot_days  compliant_lot_days  fefo_compliance_proxy
+           31215.0             15290.0                  48.98

@@ -1,87 +1,149 @@
-# Pharmaceutical Supply Chain Data Warehouse, Automated Pipeline & BI Platform
+﻿# PharmaLens - Milestone 3
 
-## Group Members
+## Inventory, Expiry & Replenishment Intelligence
 
-| Name | Student ID |
+### Group Members
+
+- Manal Fatima (29018)
+- Hamna Hammad (29003)
+
+## Project Overview
+
+In this milestone, we extended our pharmaceutical data warehouse to
+focus on inventory management, expiry prevention and replenishment
+planning.
+
+We designed our inventory mart to help warehouse and procurement
+managers identify stock shortages, excessive inventory, medicines
+approaching expiry and weaknesses in inventory rotation.
+
+## Business Objectives
+
+- Identify medicines and warehouses facing stockout risk.
+- Monitor overstocking and inventory allocation.
+- Calculate recommended replenishment quantities and costs.
+- Identify inventory approaching expiry within 30, 60 and 90 days.
+- Monitor warehouse capacity utilisation.
+- Evaluate First Expiry First Out (FEFO) compliance using a proxy.
+- Support inventory and procurement decisions through Power BI.
+
+## Data Sources
+
+We used the following source datasets for our inventory analysis:
+
+- Manufacturing data
+- Manufacturer delivery data
+- Warehouse inventory data
+- Medicine master data
+
+We reused the shared dimensions and ingestion infrastructure
+implemented in our previous milestones.
+
+## Data Warehouse Implementation
+
+We used PostgreSQL for operational data storage and DuckDB for
+our analytical data warehouse.
+
+We implemented inventory transformations to calculate:
+
+- Available inventory and inventory value
+- Average daily outbound movement
+- Days of inventory coverage
+- Stockout risk and stock health
+- Overstock inventory value
+- Recommended replenishment quantities and costs
+- Remaining shelf life and expiry exposure
+- Warehouse capacity utilisation
+- FEFO compliance proxy
+
+## Inventory Serving Tables
+
+| Table | Purpose |
 |---|---|
-| Manal Fatima | 29018 |
-| Hamna Hammad | 29003 |
+| iri_stock_health | Stock availability, risk and replenishment |
+| iri_expiry | Lot-level expiry and financial exposure |
+| iri_fefo | Monthly warehouse FEFO compliance proxy |
+| iri_inventory_history | Historical inventory positions |
+| iri_warehouse_capacity | Warehouse storage utilisation |
+| iri_supply_flow | Monthly supply and outbound movement |
 
-**Course:** Intelligent Data Architectures (IDA)  
-**Submission:** Milestone 1 - Sales and Demand Intelligence (SDI) Data Warehouse
+## Incremental Refresh Cycles
 
-## Milestone 1 — Completed implementation
+We successfully completed two additional incremental refresh cycles
+for March and April 2026.
 
-This submission covers the first phase of the pharmaceutical supply-chain data warehouse and BI project.
+We processed the new records through the ingestion and warehouse
+pipeline, rebuilt the inventory mart and refreshed the Power BI
+serving layer.
 
-**Implemented components:**
-- Synthetic pharmaceutical supply-chain data generation.
-- Batch ingestion of CSV/XLSX datasets.
-- Simulated IoT data streaming.
-- Data quality checks, rejection quarantine, and staging.
-- PostgreSQL operational data store (ODS).
-- DuckDB dimensional warehouse with conformed dimensions and fact tables.
-- Sales and hospital demand data mart.
-- 14 validated Milestone 1 analytics SQL queries.
-- Airflow orchestration using DAGs 01 through 05.
+| Indicator | February | March | April |
+|---|---:|---:|---:|
+| Inventory value (USD) | 2,471,025.08 | 2,360,712.81 | 2,631,767.37 |
+| Active inventory positions | 201 | 195 | 195 |
+| Stockout risk positions | 87 | 89 | 79 |
+| Stockout risk rate | 43.28% | 45.64% | 40.51% |
+| Stockout positions | 60 | 49 | 47 |
+| Overstock value (USD) | 1,417,796.95 | 1,237,092.13 | 1,137,743.33 |
+| Replenishment cost (USD) | 497,553.66 | 574,015.55 | 554,140.93 |
+| 90-day expiry exposure (USD) | 7,189.41 | 17,592.92 | 13,058.45 |
+| Cumulative FEFO proxy | 48.91% | 48.98% | 48.80% |
 
-**Validation:** All 14 Milestone 1 SQL queries executed successfully against DuckDB. Airflow DAGs 01–05 were registered and validated.
+The refresh evidence is available in documentation/inventory_evidence/.
 
-**Not included in this milestone:** Inventory marts, cold-chain analytics, enterprise drill-across, DAGs 06–10 (including DAG 09 monitoring), and completed BI dashboards.
+## Power BI Dashboard
 
-The remaining sections describe the broader project architecture and planned or later-phase capabilities.
+We created a single-page Inventory, Expiry and Replenishment
+Intelligence dashboard.
 
-Intelligent Data Architectures (IDA) project. Stack: **Python · Apache Airflow · PostgreSQL (ODS) · DuckDB (marts) · SQL · Superset/Grafana · GitHub**.
+The dashboard combines inventory performance indicators with
+warehouse-level analysis and operational decision support.
 
-## What it does
-Ingests 7 pharma supply-chain datasets (master, manufacturing, delivery, warehouse, sales, hospital demand, IoT) through batch files (CSV/XLSX), a REST endpoint and a simulated IoT stream → validates every record (rejects are quarantined, never dropped) → loads a typed staging layer → builds conformed dimensions, fact tables at their true grain, three data marts and an enterprise drill-across layer → publishes a read-only copy for BI. A seeded generator appends new months of realistic data so the whole pipeline and dashboards can be refreshed repeatedly without ever overwriting history.
+We used conditional formatting to highlight risk levels,
+inventory shortages, expiry exposure and warehouse performance.
 
-Read first: `docs/ARCHITECTURE.md` (layers, grains, lineage) · `docs/KPI_DEFINITIONS.md` · `docs/ASSUMPTIONS_AND_LIMITATIONS.md` · `reports/refresh_evidence.md` · `docs/source_to_target_data_dictionary.xlsx`.
+The final Power BI file is available in the bi/ directory.
 
-## Repository map
-| Path | Purpose |
-|---|---|
-| `config/` | `data_dictionary.py` (single source of truth for all 272 source columns: keep/transform/raw-only/exclude + reason), `business_rules.yaml` (thresholds), `settings.py` (env-driven; no credentials in code) |
-| `ingestion/` | `loader.py` (raw→validate→stg/quarantine, one transaction per file), `dq.py` (rules), `file_watcher.py`, `api.py` (FastAPI), `stream_sim.py` (IoT micro-batches), `reprocess.py` (auditable quarantine fix), `db.py` (ODS DDL) |
-| `warehouse/` | DuckDB DDL (`ddl.sql`), dimension loads incl. SCD2 (`load_dims.sql`), fact loads (`load_facts.sql`) |
-| `marts/` | `10_sales_demand` (Phase 1) · `20_inventory` (Phase 2) · `30_coldchain` (Phase 3) · `40_enterprise` (Phase 4) |
-| `transformations/` | `build_warehouse.py` (incremental, watermarks, reconciliation gate), `refresh.py` (end-to-end cycle), `reset_dev.py` |
-| `data_generation/` | `generator.py` (deterministic, stateful, relationship-preserving) |
-| `analytics/sql/` | 29 named dashboard queries |
-| `monitoring/` | `dq_report.py`, `collect_metrics.py`, `query_runner.py` |
-| `bi/` | `refresh_serving.py` (atomic serving-copy swap) |
-| `dags/` | 11 Airflow DAGs (master + 10 modular) |
-| `tests/` | 39 pytest tests |
-| `sql/` | Schema and load SQL, consolidated for reading |
-| `docs/`, `reports/` | Documentation; generated DQ + refresh evidence |
-| `data/` | `raw/` (put source CSVs here), `landing/`, `generated/`, `reference/pharmacy_gln.csv` (recovered from the Excel workbook) |
+## Airflow Pipeline
 
-## Setup
-```bash
-python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-cp .env.example .env          # set PG_DSN etc. - never commit .env
-docker compose up -d postgres  # or use any PostgreSQL 14+
-export $(grep -v '^#' .env | xargs); export PYTHONPATH=$PWD RAW_DIR=$PWD/data/raw
-cp /path/to/01_master_data.csv ... 07_iot_streaming_data.csv data/raw/    # the 7 CSVs
-```
-## Run
-```bash
-python -m transformations.refresh --baseline      # source files -> ODS -> warehouse -> marts -> serving copy -> dashboard validation (~2 min)
-python -m transformations.refresh --cycle 1       # generate Jan-2026 data, ingest (files + IoT stream), rebuild, validate
-python -m transformations.refresh --cycle 2       # Feb-2026 (hospital arrives as .xlsx; SCD2 + cold-chain scenarios)
-python -m monitoring.dq_report                    # reports/data_quality_report.md
-python docs/make_evidence.py                      # reports/refresh_evidence.md
-pytest -q                                          # 39 tests (needs PG_DSN + built warehouse for the db/dwh groups)
-```
-Ingestion paths: `python -m ingestion.file_watcher 10` · `uvicorn ingestion.api:app` (POST `/ingest/{domain}`) · `python -m ingestion.cli load FILE`.
-## Airflow
-```bash
-pip install "apache-airflow==2.10.5" --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt
-export AIRFLOW__CORE__DAGS_FOLDER=$PWD/dags PHARMA_HOME=$PWD
-airflow pools set duckdb_writer 1 "single DuckDB writer"     # REQUIRED: DuckDB allows one writer
-airflow dags trigger pharma_00_refresh_cycle --conf '{"cycle": 1}'
-```
-## Dashboards
-Pages 1-4 read the DuckDB serving copy `data/warehouse/pharma_serving.duckdb` (Superset + `duckdb-engine`, read-only); page 5 reads PostgreSQL `meta.*` (Grafana or Superset). Layouts and the query behind every tile are in `docs/DASHBOARD_WIREFRAMES.md`. **The BI tool dashboards are designed, not built or tested here.**
-## Known limitations
-See `docs/ASSUMPTIONS_AND_LIMITATIONS.md` (sales is a sample; FEFO unverifiable; only 3 cold-chain medicines; no vehicle entity; generator output is synthetic and labelled).
+We executed the following DAGs sequentially for both refresh cycles:
+
+1. pharma_01_generate_data
+2. pharma_02_batch_ingest
+3. pharma_04_warehouse_build
+4. pharma_05_mart_sales_demand
+5. pharma_06_mart_inventory
+
+The inventory DAG builds the inventory mart, validates its results
+and publishes the serving tables for Power BI.
+
+## Main Inventory Implementation Files
+
+- marts/00_common.sql
+- marts/20_inventory.sql
+- marts/21_inventory_serving.sql
+- dags/pharma_06_mart_inventory.py
+- analytics/inventory_refresh_evidence.py
+- documentation/inventory_evidence/
+
+## Data Quality
+
+We validated inventory value reconciliation, expiry exposure,
+FEFO calculations, replenishment quantities and the uniqueness
+of inventory records at their intended grain.
+
+## Assumptions and Limitations
+
+- FEFO compliance is calculated using available lot-level inventory
+  and movement records rather than actual picking sequences.
+- Replenishment recommendations use historical outbound movement,
+  lead time and safety stock requirements.
+- Inventory health indicators represent the latest available
+  inventory snapshot.
+- Incremental refreshes were executed through sequential DAG runs.
+- Automatic daily scheduling and physical snapshot partitioning
+  remain outside the completed implementation.
+
+## Technologies
+
+Python, PostgreSQL, DuckDB, Apache Airflow, SQL, Power BI,
+DAX, TMDL, Git and Git LFS.
