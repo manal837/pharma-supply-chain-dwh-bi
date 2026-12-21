@@ -1,0 +1,22 @@
+{
+  "cycle": 3,
+  "mode": "full",
+  "execution_time": "2026-12-16T21:52:59.232114+00:00",
+  "ingestion": {
+    "cycle": 3,
+    "source_readings": 8292,
+    "micro_batches": 24,
+    "loaded": 8292,
+    "rejected": 0,
+    "remaining": 0
+  },
+  "warehouse": {
+    "warehouse_reconciliation": 318845,
+    "hourly_reconciliation": 318845,
+    "excursion_count": 1195,
+    "latest_reading": "2026-03-31 23:30:00",
+    "exposed_lots": 418,
+    "validation": "PASS"
+  },
+  "serving": "/opt/pharma/data/warehouse/pharma_cti_serving.duckdb"
+}
