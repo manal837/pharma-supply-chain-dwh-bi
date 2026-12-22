@@ -1,0 +1,33 @@
+﻿run_id,task,stage_order,stage_label,stage_group,status,duration_seconds,state_source
+eci_june_2026,run_enabled,1,01 · Run enabled,Control,SUCCESS,0.760277,Airflow metadata
+eci_june_2026,select_cycle,2,02 · Select cycle,Control,SUCCESS,0.840599,Airflow metadata
+eci_june_2026,generate,3,03 · Generate data,Source,SUCCESS,54.384225,Airflow metadata
+eci_june_2026,stage_sources,4,04 · Stage sources,Source,SUCCESS,2.692906,Airflow metadata
+eci_june_2026,source_readiness_sensor,5,05 · Source gate,Source,SUCCESS,1.176283,Airflow metadata
+eci_june_2026,batch,6,06 · Batch ingest,Ingestion,SUCCESS,13.186225,Airflow metadata
+eci_june_2026,telemetry,7,07 · IoT ingest,Ingestion,SUCCESS,47.945809,Airflow metadata
+eci_june_2026,warehouse_build,8,08 · Warehouse,Warehouse,SUCCESS,6.136638,Airflow metadata
+eci_june_2026,sdi,9,09 · SDI mart,Marts,SUCCESS,2.346059,Airflow metadata
+eci_june_2026,iri,10,10 · IRI mart,Marts,SUCCESS,4.412043,Airflow metadata
+eci_june_2026,cti,11,11 · CTI mart,Marts,SUCCESS,2.873623,Airflow metadata
+eci_june_2026,cross_mart_readiness_sensor,12,12 · Cross-mart gate,Marts,SUCCESS,1.938143,Airflow metadata
+eci_june_2026,enterprise,13,13 · Enterprise mart,Marts,SUCCESS,3.310758,Airflow metadata
+eci_june_2026,publish,14,14 · Serving publish,Serving,SUCCESS,13.035643,Airflow metadata
+eci_june_2026,observability,15,15 · Query probes,Serving,SUCCESS,2.002709,Airflow metadata
+eci_june_2026,finish,16,16 · Finalize,Control,SUCCESS,0.920681,Airflow metadata
+eci_may_2026,run_enabled,1,01 · Run enabled,Control,SUCCESS,1.073806,Airflow metadata
+eci_may_2026,select_cycle,2,02 · Select cycle,Control,SUCCESS,1.071307,Airflow metadata
+eci_may_2026,generate,3,03 · Generate data,Source,SUCCESS,86.743106,Airflow metadata
+eci_may_2026,stage_sources,4,04 · Stage sources,Source,SUCCESS,2.844754,Airflow metadata
+eci_may_2026,source_readiness_sensor,5,05 · Source gate,Source,SUCCESS,1.605346,Airflow metadata
+eci_may_2026,batch,6,06 · Batch ingest,Ingestion,SUCCESS,22.4937,Airflow metadata
+eci_may_2026,telemetry,7,07 · IoT ingest,Ingestion,SUCCESS,68.131613,Airflow metadata
+eci_may_2026,warehouse_build,8,08 · Warehouse,Warehouse,SUCCESS,8.98856,Airflow metadata
+eci_may_2026,sdi,9,09 · SDI mart,Marts,SUCCESS,3.309187,Airflow metadata
+eci_may_2026,iri,10,10 · IRI mart,Marts,SUCCESS,5.431306,Airflow metadata
+eci_may_2026,cti,11,11 · CTI mart,Marts,SUCCESS,7.736316,Airflow metadata
+eci_may_2026,cross_mart_readiness_sensor,12,12 · Cross-mart gate,Marts,SUCCESS,2.87742,Airflow metadata
+eci_may_2026,enterprise,13,13 · Enterprise mart,Marts,SUCCESS,3.839761,Airflow metadata
+eci_may_2026,publish,14,14 · Serving publish,Serving,SUCCESS,17.679227,Airflow metadata
+eci_may_2026,observability,15,15 · Query probes,Serving,SUCCESS,2.5784,Airflow metadata
+eci_may_2026,finish,16,16 · Finalize,Control,SUCCESS,1.977242,Airflow metadata

@@ -1,0 +1,47 @@
+﻿run_id,check_id,check_name,status,source_value,enterprise_value
+eci_june_2026,1,eci_monthly_performance unique grain,PASS,0,0
+eci_june_2026,2,eci_current_position unique grain,PASS,0,0
+eci_june_2026,3,eci_lot_risk unique grain,PASS,0,0
+eci_june_2026,4,eci_replenishment_priority unique grain,PASS,0,0
+eci_june_2026,5,eci_redistribution_opportunity unique grain,PASS,0,0
+eci_june_2026,6,eci_monthly_performance known grain keys,PASS,0,0
+eci_june_2026,7,eci_current_position known grain keys,PASS,0,0
+eci_june_2026,8,eci_lot_risk known grain keys,PASS,0,0
+eci_june_2026,9,Hospital demand quantity,PASS,7322135,7322135
+eci_june_2026,10,Hospital unfulfilled quantity,PASS,5651,5651
+eci_june_2026,11,Hospital consumption,PASS,6639265,6639265
+eci_june_2026,12,Sales quantity,PASS,660836,660836
+eci_june_2026,13,Sales revenue,PASS,6281744.594999734,6281744.594999999
+eci_june_2026,14,Current inventory positions,PASS,354,354
+eci_june_2026,15,Current inventory value,PASS,2733423.082000002,2733423.0819999995
+eci_june_2026,16,Current inventory lots,PASS,179,179
+eci_june_2026,17,Expiry exposure within 90 days,PASS,184.95749999999998,184.95749999999998
+eci_june_2026,18,Historical exposure lot value,PASS,1176631.5718000005,1176631.5717999998
+eci_june_2026,19,Latest observed inventory value,PASS,2733423.0819999995,2733423.082000001
+eci_june_2026,20,Redistribution pair constraints,PASS,0,0
+eci_june_2026,21,Source coverage,PASS,2026-06-01,2026-06-01
+eci_june_2026,22,Source coverage,PASS,2026-06-01,2026-06-01
+eci_june_2026,23,Source coverage,PASS,2026-06-30,2026-06-30
+eci_may_2026,1,eci_monthly_performance unique grain,PASS,0,0
+eci_may_2026,2,eci_current_position unique grain,PASS,0,0
+eci_may_2026,3,eci_lot_risk unique grain,PASS,0,0
+eci_may_2026,4,eci_replenishment_priority unique grain,PASS,0,0
+eci_may_2026,5,eci_redistribution_opportunity unique grain,PASS,0,0
+eci_may_2026,6,eci_monthly_performance known grain keys,PASS,0,0
+eci_may_2026,7,eci_current_position known grain keys,PASS,0,0
+eci_may_2026,8,eci_lot_risk known grain keys,PASS,0,0
+eci_may_2026,9,Hospital demand quantity,PASS,7142704,7142704
+eci_may_2026,10,Hospital unfulfilled quantity,PASS,5313,5313
+eci_may_2026,11,Hospital consumption,PASS,6478439,6478439
+eci_may_2026,12,Sales quantity,PASS,650092,650092
+eci_may_2026,13,Sales revenue,PASS,6173576.044999714,6173576.044999989
+eci_may_2026,14,Current inventory positions,PASS,353,353
+eci_may_2026,15,Current inventory value,PASS,2679055.4011999997,2679055.4012000007
+eci_may_2026,16,Current inventory lots,PASS,172,172
+eci_may_2026,17,Expiry exposure within 90 days,PASS,1720.8282999999997,1720.8282999999997
+eci_may_2026,18,Historical exposure lot value,PASS,1096496.3782,1096496.3781999997
+eci_may_2026,19,Latest observed inventory value,PASS,2679055.4012,2679055.4011999993
+eci_may_2026,20,Redistribution pair constraints,PASS,0,0
+eci_may_2026,21,Source coverage,PASS,2026-05-01,2026-05-01
+eci_may_2026,22,Source coverage,PASS,2026-05-01,2026-05-01
+eci_may_2026,23,Source coverage,PASS,2026-05-31,2026-05-31

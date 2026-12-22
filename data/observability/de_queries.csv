@@ -1,0 +1,11 @@
+﻿run_id,query_name,status,rows_returned,duration_ms
+eci_june_2026,inventory_kpis,OK,1,7.284
+eci_june_2026,monthly_supply_demand,OK,42,14.95
+eci_june_2026,lot_risk,OK,58,8.272
+eci_june_2026,priority,OK,10,13.949
+eci_june_2026,redistribution_candidates,OK,10,9.146
+eci_may_2026,inventory_kpis,OK,1,6.713
+eci_may_2026,monthly_supply_demand,OK,41,13.555
+eci_may_2026,lot_risk,OK,61,11.546
+eci_may_2026,priority,OK,10,15.505
+eci_may_2026,redistribution_candidates,OK,10,8.236

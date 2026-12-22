@@ -1,0 +1,182 @@
+{
+  "cycle": 5,
+  "run_id": "eci_may_2026",
+  "task": "enterprise",
+  "attempt": 1,
+  "started_utc": "2026-12-21T22:00:28.773298+00:00",
+  "sla_target_seconds": 60,
+  "status": "SUCCESS",
+  "result": {
+    "status": "PASS",
+    "execution_utc": "2026-12-21T22:00:31.170751+00:00",
+    "seconds": 1.208,
+    "period": {
+      "inventory_as_of": "2026-05-31 00:00:00",
+      "latest_demand_month": "2026-05-01 00:00:00",
+      "latest_sale_ts": "2026-05-31 21:57:27",
+      "latest_iot_ts": "2026-05-31 23:30:00",
+      "built_at": "2026-12-21 22:00:30.140924+00:00"
+    },
+    "tables": {
+      "eci_reporting_period": 1,
+      "eci_monthly_performance": 15498,
+      "eci_lot_risk": 172,
+      "eci_current_position": 378,
+      "eci_replenishment_priority": 49,
+      "eci_redistribution_opportunity": 27,
+      "eci_supply_flow": 2415
+    },
+    "checks": [
+      {
+        "check": "eci_monthly_performance unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_current_position unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_lot_risk unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_replenishment_priority unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_redistribution_opportunity unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_monthly_performance known grain keys",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_current_position known grain keys",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_lot_risk known grain keys",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "Hospital demand quantity",
+        "status": "PASS",
+        "source": 7142704,
+        "enterprise": 7142704
+      },
+      {
+        "check": "Hospital unfulfilled quantity",
+        "status": "PASS",
+        "source": 5313,
+        "enterprise": 5313
+      },
+      {
+        "check": "Hospital consumption",
+        "status": "PASS",
+        "source": 6478439,
+        "enterprise": 6478439
+      },
+      {
+        "check": "Sales quantity",
+        "status": "PASS",
+        "source": 650092,
+        "enterprise": 650092
+      },
+      {
+        "check": "Sales revenue",
+        "status": "PASS",
+        "source": 6173576.044999714,
+        "enterprise": 6173576.044999989
+      },
+      {
+        "check": "Current inventory positions",
+        "status": "PASS",
+        "source": 353,
+        "enterprise": 353
+      },
+      {
+        "check": "Current inventory value",
+        "status": "PASS",
+        "source": 2679055.4011999997,
+        "enterprise": 2679055.4012000007
+      },
+      {
+        "check": "Current inventory lots",
+        "status": "PASS",
+        "source": 172,
+        "enterprise": 172
+      },
+      {
+        "check": "Expiry exposure within 90 days",
+        "status": "PASS",
+        "source": 1720.8282999999997,
+        "enterprise": 1720.8282999999997
+      },
+      {
+        "check": "Historical exposure lot value",
+        "status": "PASS",
+        "source": 1096496.3782,
+        "enterprise": 1096496.3781999997
+      },
+      {
+        "check": "Latest observed inventory value",
+        "status": "PASS",
+        "source": 2679055.4012,
+        "enterprise": 2679055.4011999993
+      },
+      {
+        "check": "Redistribution pair constraints",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "Source coverage",
+        "status": "PASS",
+        "source": "2026-05-01",
+        "enterprise": "2026-05-01"
+      },
+      {
+        "check": "Source coverage",
+        "status": "PASS",
+        "source": "2026-05-01",
+        "enterprise": "2026-05-01"
+      },
+      {
+        "check": "Source coverage",
+        "status": "PASS",
+        "source": "2026-05-31",
+        "enterprise": "2026-05-31"
+      }
+    ],
+    "kpis": {
+      "inventory_value_usd": 2679055.4012000007,
+      "active_positions": 193.0,
+      "risk_positions": 81.0,
+      "replenishment_cost_usd": 290880.78049999994,
+      "exposed_lots_still_in_stock": 59.0,
+      "exposed_stock_value_usd": 1096496.3781999997,
+      "expiry_value_90d_usd": 1720.8282999999997
+    }
+  },
+  "ended_utc": "2026-12-21T22:00:31.208736+00:00",
+  "duration_seconds": 2.406,
+  "sla_exceeded": false
+}

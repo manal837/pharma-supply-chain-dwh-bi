@@ -35,3 +35,14 @@ Thumbs.db
 .airflow-connection.env
 
 .airflow-connection.env
+
+# Milestone 5 large backups, stray files, and archives
+data/backup/
+*.backup
+*.precleanup
+*.zip
+-files*.pbix
+
+# Duplicate build-pack scripts (root analytics/ and dags/ are canonical)
+documentation/de_build_pack/analytics/
+documentation/de_build_pack/dags/

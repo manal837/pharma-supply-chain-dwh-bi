@@ -1,0 +1,17 @@
+{
+  "cycle": 5,
+  "run_id": "eci_may_2026",
+  "task": "iri",
+  "attempt": 1,
+  "started_utc": "2026-12-21T21:59:50.388248+00:00",
+  "sla_target_seconds": 60,
+  "status": "SUCCESS",
+  "result": {
+    "00_common.sql": 0.1,
+    "20_inventory.sql": 1.64,
+    "21_inventory_serving.sql": 0.07
+  },
+  "ended_utc": "2026-12-21T21:59:53.642839+00:00",
+  "duration_seconds": 3.209,
+  "sla_exceeded": false
+}

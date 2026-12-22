@@ -1,0 +1,15 @@
+﻿run_id,domain,source_file,rows_read,rows_valid,rows_rejected,rows_duplicate
+eci_june_2026,master,01_master_data_cycle06.csv,2,2,0,0
+eci_june_2026,manufacturing,02_manufacturing_data_cycle06.csv,17,17,0,0
+eci_june_2026,delivery,03_manufacturer_delivery_data_cycle06.csv,29,29,0,0
+eci_june_2026,warehouse,04_warehouse_data_cycle06.csv,5270,5270,0,0
+eci_june_2026,hospital,06_hospital_demand_data_cycle06.csv,756,756,0,0
+eci_june_2026,sales,05_pharmacy_sales_data_cycle06.csv,8997,8997,0,0
+eci_june_2026,iot,,8777,,0,
+eci_may_2026,master,01_master_data_cycle05.csv,2,2,0,0
+eci_may_2026,manufacturing,02_manufacturing_data_cycle05.csv,18,18,0,0
+eci_may_2026,delivery,03_manufacturer_delivery_data_cycle05.csv,32,32,0,0
+eci_may_2026,warehouse,04_warehouse_data_cycle05.csv,5314,5314,0,0
+eci_may_2026,hospital,06_hospital_demand_data_cycle05.csv,756,756,0,0
+eci_may_2026,sales,05_pharmacy_sales_data_cycle05.csv,9379,9379,0,0
+eci_may_2026,iot,,8200,,0,

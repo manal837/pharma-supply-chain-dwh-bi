@@ -1,0 +1,896 @@
+{
+  "status": "PASS",
+  "cycle": 6,
+  "run_id": "eci_june_2026",
+  "completed_utc": "2026-12-22T15:33:51.550062+00:00",
+  "manifest": {
+    "cycle": 6,
+    "seed": 42,
+    "period": [
+      "2026-06-01",
+      "2026-06-30"
+    ],
+    "scenarios": [
+      {
+        "type": "price_change",
+        "medicines": [
+          "MED027",
+          "MED042"
+        ],
+        "effective": "2026-06-01",
+        "synthetic": true,
+        "note": "retail/wholesale +4%, cost +3% -> exercises SCD2 on dim_medicine"
+      },
+      {
+        "type": "injected_transit_temperature_excursion",
+        "shipment": "MFG-SHP-0001029",
+        "synthetic": true,
+        "note": "history has zero in-transit temperature excursions; injected so the cold-chain dashboard can be demonstrated",
+        "reading_window": [
+          "2026-06-25T15:00:00",
+          "2026-06-25T18:30:00"
+        ]
+      },
+      {
+        "type": "hospital_expansion",
+        "hospital": "HOSP006",
+        "synthetic": true,
+        "note": "beds +30, ICU +4 -> exercises SCD2 on dim_hospital"
+      }
+    ],
+    "rows": {
+      "master": 2,
+      "manufacturing": 17,
+      "delivery": 29,
+      "warehouse": 5270,
+      "hospital": 756,
+      "sales": 8997,
+      "iot": 8777
+    },
+    "generator_mode": "dependency_ordered_then_parallel_synthesis",
+    "simulation": "accelerated_calendar_month",
+    "max_parallel_workers": 3,
+    "workers": [
+      {
+        "domain": "master",
+        "thread": "MainThread",
+        "started_utc": "2026-12-22T15:30:19.394182+00:00",
+        "finished_utc": "2026-12-22T15:30:19.430459+00:00",
+        "seconds": 0.036,
+        "rows": 2
+      },
+      {
+        "domain": "manufacturing",
+        "thread": "MainThread",
+        "started_utc": "2026-12-22T15:30:19.430489+00:00",
+        "finished_utc": "2026-12-22T15:30:19.553986+00:00",
+        "seconds": 0.124,
+        "rows": 17
+      },
+      {
+        "domain": "delivery",
+        "thread": "MainThread",
+        "started_utc": "2026-12-22T15:30:19.554035+00:00",
+        "finished_utc": "2026-12-22T15:30:19.694557+00:00",
+        "seconds": 0.141,
+        "rows": 29
+      },
+      {
+        "domain": "warehouse",
+        "thread": "MainThread",
+        "started_utc": "2026-12-22T15:30:19.694601+00:00",
+        "finished_utc": "2026-12-22T15:30:20.990703+00:00",
+        "seconds": 1.296,
+        "rows": 5270
+      },
+      {
+        "domain": "hospital",
+        "thread": "pharma-source_0",
+        "started_utc": "2026-12-22T15:30:20.992049+00:00",
+        "finished_utc": "2026-12-22T15:30:51.025765+00:00",
+        "seconds": 28.532,
+        "rows": 756
+      },
+      {
+        "domain": "sales",
+        "thread": "pharma-source_1",
+        "started_utc": "2026-12-22T15:30:21.003204+00:00",
+        "finished_utc": "2026-12-22T15:30:42.463898+00:00",
+        "seconds": 21.461,
+        "rows": 8997
+      },
+      {
+        "domain": "iot",
+        "thread": "pharma-source_2",
+        "started_utc": "2026-12-22T15:30:21.225938+00:00",
+        "finished_utc": "2026-12-22T15:30:31.353356+00:00",
+        "seconds": 10.127,
+        "rows": 8777
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "batch",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:31:14.342150+00:00",
+      "sla_target_seconds": 120,
+      "status": "SUCCESS",
+      "result": {
+        "files": [
+          {
+            "domain": "master",
+            "file": "01_master_data_cycle06.csv",
+            "read": 2,
+            "valid": 2,
+            "rejected": 0,
+            "duplicate": 0,
+            "quality_pct": 100.0,
+            "load_seconds": "0.459151"
+          },
+          {
+            "domain": "manufacturing",
+            "file": "02_manufacturing_data_cycle06.csv",
+            "read": 17,
+            "valid": 17,
+            "rejected": 0,
+            "duplicate": 0,
+            "quality_pct": 100.0,
+            "load_seconds": "0.288429"
+          },
+          {
+            "domain": "delivery",
+            "file": "03_manufacturer_delivery_data_cycle06.csv",
+            "read": 29,
+            "valid": 29,
+            "rejected": 0,
+            "duplicate": 0,
+            "quality_pct": 100.0,
+            "load_seconds": "0.319655"
+          },
+          {
+            "domain": "warehouse",
+            "file": "04_warehouse_data_cycle06.csv",
+            "read": 5270,
+            "valid": 5270,
+            "rejected": 0,
+            "duplicate": 0,
+            "quality_pct": 100.0,
+            "load_seconds": "2.181184"
+          },
+          {
+            "domain": "hospital",
+            "file": "06_hospital_demand_data_cycle06.csv",
+            "read": 756,
+            "valid": 756,
+            "rejected": 0,
+            "duplicate": 0,
+            "quality_pct": 100.0,
+            "load_seconds": "0.628505"
+          },
+          {
+            "domain": "sales",
+            "file": "05_pharmacy_sales_data_cycle06.csv",
+            "read": 8997,
+            "valid": 8997,
+            "rejected": 0,
+            "duplicate": 0,
+            "quality_pct": 100.0,
+            "load_seconds": "5.028651"
+          }
+        ],
+        "rows_read": 15071,
+        "rejected": 0
+      },
+      "ended_utc": "2026-12-22T15:31:26.645552+00:00",
+      "duration_seconds": 10.941,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "cti",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:32:58.374371+00:00",
+      "sla_target_seconds": 60,
+      "status": "SUCCESS",
+      "result": {
+        "00_common.sql": 0.05,
+        "30_coldchain.sql": 1.04,
+        "31_cti_serving.sql": 0.06,
+        "32_cti_reporting.sql": 0.04
+      },
+      "ended_utc": "2026-12-22T15:33:00.431341+00:00",
+      "duration_seconds": 2.044,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "enterprise",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:33:14.749101+00:00",
+      "sla_target_seconds": 60,
+      "status": "SUCCESS",
+      "result": {
+        "status": "PASS",
+        "execution_utc": "2026-12-22T15:33:16.731566+00:00",
+        "seconds": 1.028,
+        "period": {
+          "inventory_as_of": "2026-06-30 00:00:00",
+          "latest_demand_month": "2026-06-01 00:00:00",
+          "latest_sale_ts": "2026-06-30 21:51:52",
+          "latest_iot_ts": "2026-06-30 23:30:00",
+          "built_at": "2026-12-22 15:33:15.903387+00:00"
+        },
+        "tables": {
+          "eci_reporting_period": 1,
+          "eci_monthly_performance": 15876,
+          "eci_lot_risk": 179,
+          "eci_current_position": 378,
+          "eci_replenishment_priority": 42,
+          "eci_redistribution_opportunity": 17,
+          "eci_supply_flow": 2478
+        },
+        "checks": [
+          {
+            "check": "eci_monthly_performance unique grain",
+            "status": "PASS",
+            "source": 0,
+            "enterprise": 0
+          },
+          {
+            "check": "eci_current_position unique grain",
+            "status": "PASS",
+            "source": 0,
+            "enterprise": 0
+          },
+          {
+            "check": "eci_lot_risk unique grain",
+            "status": "PASS",
+            "source": 0,
+            "enterprise": 0
+          },
+          {
+            "check": "eci_replenishment_priority unique grain",
+            "status": "PASS",
+            "source": 0,
+            "enterprise": 0
+          },
+          {
+            "check": "eci_redistribution_opportunity unique grain",
+            "status": "PASS",
+            "source": 0,
+            "enterprise": 0
+          },
+          {
+            "check": "eci_monthly_performance known grain keys",
+            "status": "PASS",
+            "source": 0,
+            "enterprise": 0
+          },
+          {
+            "check": "eci_current_position known grain keys",
+            "status": "PASS",
+            "source": 0,
+            "enterprise": 0
+          },
+          {
+            "check": "eci_lot_risk known grain keys",
+            "status": "PASS",
+            "source": 0,
+            "enterprise": 0
+          },
+          {
+            "check": "Hospital demand quantity",
+            "status": "PASS",
+            "source": 7322135,
+            "enterprise": 7322135
+          },
+          {
+            "check": "Hospital unfulfilled quantity",
+            "status": "PASS",
+            "source": 5651,
+            "enterprise": 5651
+          },
+          {
+            "check": "Hospital consumption",
+            "status": "PASS",
+            "source": 6639265,
+            "enterprise": 6639265
+          },
+          {
+            "check": "Sales quantity",
+            "status": "PASS",
+            "source": 660836,
+            "enterprise": 660836
+          },
+          {
+            "check": "Sales revenue",
+            "status": "PASS",
+            "source": 6281744.594999734,
+            "enterprise": 6281744.594999999
+          },
+          {
+            "check": "Current inventory positions",
+            "status": "PASS",
+            "source": 354,
+            "enterprise": 354
+          },
+          {
+            "check": "Current inventory value",
+            "status": "PASS",
+            "source": 2733423.082000002,
+            "enterprise": 2733423.0819999995
+          },
+          {
+            "check": "Current inventory lots",
+            "status": "PASS",
+            "source": 179,
+            "enterprise": 179
+          },
+          {
+            "check": "Expiry exposure within 90 days",
+            "status": "PASS",
+            "source": 184.95749999999998,
+            "enterprise": 184.95749999999998
+          },
+          {
+            "check": "Historical exposure lot value",
+            "status": "PASS",
+            "source": 1176631.5718000005,
+            "enterprise": 1176631.5717999998
+          },
+          {
+            "check": "Latest observed inventory value",
+            "status": "PASS",
+            "source": 2733423.0819999995,
+            "enterprise": 2733423.082000001
+          },
+          {
+            "check": "Redistribution pair constraints",
+            "status": "PASS",
+            "source": 0,
+            "enterprise": 0
+          },
+          {
+            "check": "Source coverage",
+            "status": "PASS",
+            "source": "2026-06-01",
+            "enterprise": "2026-06-01"
+          },
+          {
+            "check": "Source coverage",
+            "status": "PASS",
+            "source": "2026-06-01",
+            "enterprise": "2026-06-01"
+          },
+          {
+            "check": "Source coverage",
+            "status": "PASS",
+            "source": "2026-06-30",
+            "enterprise": "2026-06-30"
+          }
+        ],
+        "kpis": {
+          "inventory_value_usd": 2733423.0819999995,
+          "active_positions": 196.0,
+          "risk_positions": 86.0,
+          "replenishment_cost_usd": 426893.1815,
+          "exposed_lots_still_in_stock": 60.0,
+          "exposed_stock_value_usd": 1176631.5717999998,
+          "expiry_value_90d_usd": 184.95749999999998
+        }
+      },
+      "ended_utc": "2026-12-22T15:33:16.773483+00:00",
+      "duration_seconds": 1.997,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "generate",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:29:59.817793+00:00",
+      "sla_target_seconds": 180,
+      "status": "SUCCESS",
+      "result": {
+        "cycle": 6,
+        "seed": 42,
+        "period": [
+          "2026-06-01",
+          "2026-06-30"
+        ],
+        "scenarios": [
+          {
+            "type": "price_change",
+            "medicines": [
+              "MED027",
+              "MED042"
+            ],
+            "effective": "2026-06-01",
+            "synthetic": true,
+            "note": "retail/wholesale +4%, cost +3% -> exercises SCD2 on dim_medicine"
+          },
+          {
+            "type": "injected_transit_temperature_excursion",
+            "shipment": "MFG-SHP-0001029",
+            "synthetic": true,
+            "note": "history has zero in-transit temperature excursions; injected so the cold-chain dashboard can be demonstrated",
+            "reading_window": [
+              "2026-06-25T15:00:00",
+              "2026-06-25T18:30:00"
+            ]
+          },
+          {
+            "type": "hospital_expansion",
+            "hospital": "HOSP006",
+            "synthetic": true,
+            "note": "beds +30, ICU +4 -> exercises SCD2 on dim_hospital"
+          }
+        ],
+        "rows": {
+          "master": 2,
+          "manufacturing": 17,
+          "delivery": 29,
+          "warehouse": 5270,
+          "hospital": 756,
+          "sales": 8997,
+          "iot": 8777
+        },
+        "generator_mode": "dependency_ordered_then_parallel_synthesis",
+        "simulation": "accelerated_calendar_month",
+        "max_parallel_workers": 3,
+        "workers": [
+          {
+            "domain": "master",
+            "thread": "MainThread",
+            "started_utc": "2026-12-22T15:30:19.394182+00:00",
+            "finished_utc": "2026-12-22T15:30:19.430459+00:00",
+            "seconds": 0.036,
+            "rows": 2
+          },
+          {
+            "domain": "manufacturing",
+            "thread": "MainThread",
+            "started_utc": "2026-12-22T15:30:19.430489+00:00",
+            "finished_utc": "2026-12-22T15:30:19.553986+00:00",
+            "seconds": 0.124,
+            "rows": 17
+          },
+          {
+            "domain": "delivery",
+            "thread": "MainThread",
+            "started_utc": "2026-12-22T15:30:19.554035+00:00",
+            "finished_utc": "2026-12-22T15:30:19.694557+00:00",
+            "seconds": 0.141,
+            "rows": 29
+          },
+          {
+            "domain": "warehouse",
+            "thread": "MainThread",
+            "started_utc": "2026-12-22T15:30:19.694601+00:00",
+            "finished_utc": "2026-12-22T15:30:20.990703+00:00",
+            "seconds": 1.296,
+            "rows": 5270
+          },
+          {
+            "domain": "hospital",
+            "thread": "pharma-source_0",
+            "started_utc": "2026-12-22T15:30:20.992049+00:00",
+            "finished_utc": "2026-12-22T15:30:51.025765+00:00",
+            "seconds": 28.532,
+            "rows": 756
+          },
+          {
+            "domain": "sales",
+            "thread": "pharma-source_1",
+            "started_utc": "2026-12-22T15:30:21.003204+00:00",
+            "finished_utc": "2026-12-22T15:30:42.463898+00:00",
+            "seconds": 21.461,
+            "rows": 8997
+          },
+          {
+            "domain": "iot",
+            "thread": "pharma-source_2",
+            "started_utc": "2026-12-22T15:30:21.225938+00:00",
+            "finished_utc": "2026-12-22T15:30:31.353356+00:00",
+            "seconds": 10.127,
+            "rows": 8777
+          }
+        ]
+      },
+      "ended_utc": "2026-12-22T15:30:52.895424+00:00",
+      "duration_seconds": 50.047,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "iri",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:32:48.602790+00:00",
+      "sla_target_seconds": 60,
+      "status": "SUCCESS",
+      "result": {
+        "00_common.sql": 0.1,
+        "20_inventory.sql": 2.28,
+        "21_inventory_serving.sql": 0.04
+      },
+      "ended_utc": "2026-12-22T15:32:51.897545+00:00",
+      "duration_seconds": 1.825,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "observability",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:33:44.124288+00:00",
+      "sla_target_seconds": 60,
+      "status": "SUCCESS",
+      "result": {
+        "fact_rows": {
+          "fact_hospital_demand": 31752,
+          "fact_inventory_snapshot": 142809,
+          "fact_iot_reading": 345324,
+          "fact_manufacturer_delivery": 1184,
+          "fact_manufacturing": 667,
+          "fact_pharmacy_delivery": 4263,
+          "fact_pharmacy_sales": 555521
+        },
+        "warehouse_size_bytes": 157298688,
+        "serving_size_bytes": 3420160,
+        "queries": [
+          {
+            "query": "inventory_kpis",
+            "status": "OK",
+            "rows": 1,
+            "duration_ms": 7.284
+          },
+          {
+            "query": "monthly_supply_demand",
+            "status": "OK",
+            "rows": 42,
+            "duration_ms": 14.95
+          },
+          {
+            "query": "lot_risk",
+            "status": "OK",
+            "rows": 58,
+            "duration_ms": 8.272
+          },
+          {
+            "query": "priority",
+            "status": "OK",
+            "rows": 10,
+            "duration_ms": 13.949
+          },
+          {
+            "query": "redistribution_candidates",
+            "status": "OK",
+            "rows": 10,
+            "duration_ms": 9.146
+          }
+        ]
+      },
+      "ended_utc": "2026-12-22T15:33:44.784122+00:00",
+      "duration_seconds": 0.614,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "publish",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:33:24.923766+00:00",
+      "sla_target_seconds": 120,
+      "status": "SUCCESS",
+      "result": {
+        "general": {
+          "path": "/opt/pharma/data/warehouse/pharma_serving.duckdb",
+          "size_mb": 134.0,
+          "seconds": 8.6
+        },
+        "cti": "/opt/pharma/data/warehouse/pharma_cti_serving.duckdb",
+        "enterprise": "/opt/pharma/data/warehouse/pharma_eci_serving.duckdb"
+      },
+      "ended_utc": "2026-12-22T15:33:36.724592+00:00",
+      "duration_seconds": 11.754,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "sdi",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:32:40.979820+00:00",
+      "sla_target_seconds": 60,
+      "status": "SUCCESS",
+      "result": {
+        "00_common_phase1.sql": 0.06,
+        "10_sales_demand.sql": 0.29,
+        "11_sdi_serving.sql": 0.03
+      },
+      "ended_utc": "2026-12-22T15:32:42.136235+00:00",
+      "duration_seconds": 1.115,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "stage_sources",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:31:00.025870+00:00",
+      "sla_target_seconds": 60,
+      "status": "SUCCESS",
+      "result": {
+        "cycle": 6,
+        "period": [
+          "2026-06-01",
+          "2026-06-30"
+        ],
+        "files": {
+          "master": {
+            "file": "01_master_data_cycle06.csv",
+            "sha256": "60b0a1370d7404a7aac29763ea2545918657f3b3d7bc49858caa06b4fdbe7edd",
+            "rows": 2
+          },
+          "manufacturing": {
+            "file": "02_manufacturing_data_cycle06.csv",
+            "sha256": "47ad2c784c555a914e2bf21b9f266696face47f842213943fe95b420f8661dff",
+            "rows": 17
+          },
+          "delivery": {
+            "file": "03_manufacturer_delivery_data_cycle06.csv",
+            "sha256": "6e6f0f68d80d5fb260bbb31374c259d401fc84109670ea51acfa5a276d70e28e",
+            "rows": 29
+          },
+          "warehouse": {
+            "file": "04_warehouse_data_cycle06.csv",
+            "sha256": "9bbac0495f86783f9daa81e0dcf8d8e76602c40d445fe33799d1bb904e28bce6",
+            "rows": 5270
+          },
+          "hospital": {
+            "file": "06_hospital_demand_data_cycle06.csv",
+            "sha256": "36089b02a09f021558f499ebd47f9f34d43c414cbbd8256b87df7bdc7d7fe73a",
+            "rows": 756
+          },
+          "sales": {
+            "file": "05_pharmacy_sales_data_cycle06.csv",
+            "sha256": "28cd477cf3a5f563af3a52125a348838047ee001c9eabc561103ab8e1cfa0fd7",
+            "rows": 8997
+          },
+          "iot": {
+            "file": "07_iot_streaming_data_cycle06.csv",
+            "sha256": "978dcd50ff1a9764aa3bff921e94408a5e27dfeb2ea9a280104c21495a12d1a2",
+            "rows": 8777
+          }
+        }
+      },
+      "ended_utc": "2026-12-22T15:31:01.384655+00:00",
+      "duration_seconds": 1.335,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "telemetry",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:31:34.484714+00:00",
+      "sla_target_seconds": 120,
+      "status": "SUCCESS",
+      "result": {
+        "cycle": 6,
+        "source_readings": 8777,
+        "micro_batches": 24,
+        "loaded": 8777,
+        "rejected": 0,
+        "remaining": 0,
+        "throughput_eps": 190.80619123054822,
+        "avg_ingest_latency_s": 1.8552859624226887,
+        "max_ingest_latency_s": 3.8679039478302
+      },
+      "ended_utc": "2026-12-22T15:32:21.248076+00:00",
+      "duration_seconds": 43.693,
+      "sla_exceeded": false
+    },
+    {
+      "cycle": 6,
+      "run_id": "eci_june_2026",
+      "task": "warehouse_build",
+      "attempt": 1,
+      "started_utc": "2026-12-22T15:32:28.677904+00:00",
+      "sla_target_seconds": 120,
+      "status": "SUCCESS",
+      "result": {
+        "rows_staged": {
+          "master": 2,
+          "manufacturing": 17,
+          "delivery": 29,
+          "warehouse": 5270,
+          "hospital": 756,
+          "sales": 8997,
+          "iot": 8777
+        },
+        "mart_seconds": {},
+        "seconds": 4.8
+      },
+      "ended_utc": "2026-12-22T15:32:33.565607+00:00",
+      "duration_seconds": 4.865,
+      "sla_exceeded": false
+    }
+  ],
+  "enterprise": {
+    "status": "PASS",
+    "execution_utc": "2026-12-22T15:33:16.731566+00:00",
+    "seconds": 1.028,
+    "period": {
+      "inventory_as_of": "2026-06-30 00:00:00",
+      "latest_demand_month": "2026-06-01 00:00:00",
+      "latest_sale_ts": "2026-06-30 21:51:52",
+      "latest_iot_ts": "2026-06-30 23:30:00",
+      "built_at": "2026-12-22 15:33:15.903387+00:00"
+    },
+    "tables": {
+      "eci_reporting_period": 1,
+      "eci_monthly_performance": 15876,
+      "eci_lot_risk": 179,
+      "eci_current_position": 378,
+      "eci_replenishment_priority": 42,
+      "eci_redistribution_opportunity": 17,
+      "eci_supply_flow": 2478
+    },
+    "checks": [
+      {
+        "check": "eci_monthly_performance unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_current_position unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_lot_risk unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_replenishment_priority unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_redistribution_opportunity unique grain",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_monthly_performance known grain keys",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_current_position known grain keys",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "eci_lot_risk known grain keys",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "Hospital demand quantity",
+        "status": "PASS",
+        "source": 7322135,
+        "enterprise": 7322135
+      },
+      {
+        "check": "Hospital unfulfilled quantity",
+        "status": "PASS",
+        "source": 5651,
+        "enterprise": 5651
+      },
+      {
+        "check": "Hospital consumption",
+        "status": "PASS",
+        "source": 6639265,
+        "enterprise": 6639265
+      },
+      {
+        "check": "Sales quantity",
+        "status": "PASS",
+        "source": 660836,
+        "enterprise": 660836
+      },
+      {
+        "check": "Sales revenue",
+        "status": "PASS",
+        "source": 6281744.594999734,
+        "enterprise": 6281744.594999999
+      },
+      {
+        "check": "Current inventory positions",
+        "status": "PASS",
+        "source": 354,
+        "enterprise": 354
+      },
+      {
+        "check": "Current inventory value",
+        "status": "PASS",
+        "source": 2733423.082000002,
+        "enterprise": 2733423.0819999995
+      },
+      {
+        "check": "Current inventory lots",
+        "status": "PASS",
+        "source": 179,
+        "enterprise": 179
+      },
+      {
+        "check": "Expiry exposure within 90 days",
+        "status": "PASS",
+        "source": 184.95749999999998,
+        "enterprise": 184.95749999999998
+      },
+      {
+        "check": "Historical exposure lot value",
+        "status": "PASS",
+        "source": 1176631.5718000005,
+        "enterprise": 1176631.5717999998
+      },
+      {
+        "check": "Latest observed inventory value",
+        "status": "PASS",
+        "source": 2733423.0819999995,
+        "enterprise": 2733423.082000001
+      },
+      {
+        "check": "Redistribution pair constraints",
+        "status": "PASS",
+        "source": 0,
+        "enterprise": 0
+      },
+      {
+        "check": "Source coverage",
+        "status": "PASS",
+        "source": "2026-06-01",
+        "enterprise": "2026-06-01"
+      },
+      {
+        "check": "Source coverage",
+        "status": "PASS",
+        "source": "2026-06-01",
+        "enterprise": "2026-06-01"
+      },
+      {
+        "check": "Source coverage",
+        "status": "PASS",
+        "source": "2026-06-30",
+        "enterprise": "2026-06-30"
+      }
+    ],
+    "kpis": {
+      "inventory_value_usd": 2733423.0819999995,
+      "active_positions": 196.0,
+      "risk_positions": 86.0,
+      "replenishment_cost_usd": 426893.1815,
+      "exposed_lots_still_in_stock": 60.0,
+      "exposed_stock_value_usd": 1176631.5717999998,
+      "expiry_value_90d_usd": 184.95749999999998
+    }
+  }
+}

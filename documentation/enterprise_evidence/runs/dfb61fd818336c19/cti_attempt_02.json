@@ -1,0 +1,18 @@
+{
+  "cycle": 5,
+  "run_id": "eci_may_2026",
+  "task": "cti",
+  "attempt": 2,
+  "started_utc": "2026-12-21T22:00:02.892573+00:00",
+  "sla_target_seconds": 60,
+  "status": "SUCCESS",
+  "result": {
+    "00_common.sql": 0.09,
+    "30_coldchain.sql": 3.55,
+    "31_cti_serving.sql": 0.1,
+    "32_cti_reporting.sql": 0.07
+  },
+  "ended_utc": "2026-12-21T22:00:08.394717+00:00",
+  "duration_seconds": 3.868,
+  "sla_exceeded": false
+}

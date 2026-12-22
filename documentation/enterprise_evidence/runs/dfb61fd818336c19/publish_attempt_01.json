@@ -1,0 +1,21 @@
+{
+  "cycle": 5,
+  "run_id": "eci_may_2026",
+  "task": "publish",
+  "attempt": 1,
+  "started_utc": "2026-12-21T22:00:40.906710+00:00",
+  "sla_target_seconds": 120,
+  "status": "SUCCESS",
+  "result": {
+    "general": {
+      "path": "/opt/pharma/data/warehouse/pharma_serving.duckdb",
+      "size_mb": 135.8,
+      "seconds": 11.6
+    },
+    "cti": "/opt/pharma/data/warehouse/pharma_cti_serving.duckdb",
+    "enterprise": "/opt/pharma/data/warehouse/pharma_eci_serving.duckdb"
+  },
+  "ended_utc": "2026-12-21T22:00:56.985830+00:00",
+  "duration_seconds": 16.039,
+  "sla_exceeded": false
+}

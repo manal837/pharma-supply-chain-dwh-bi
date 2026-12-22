@@ -1,0 +1,57 @@
+{
+  "cycle": 6,
+  "run_id": "eci_june_2026",
+  "task": "observability",
+  "attempt": 1,
+  "started_utc": "2026-12-22T15:33:44.124288+00:00",
+  "sla_target_seconds": 60,
+  "status": "SUCCESS",
+  "result": {
+    "fact_rows": {
+      "fact_hospital_demand": 31752,
+      "fact_inventory_snapshot": 142809,
+      "fact_iot_reading": 345324,
+      "fact_manufacturer_delivery": 1184,
+      "fact_manufacturing": 667,
+      "fact_pharmacy_delivery": 4263,
+      "fact_pharmacy_sales": 555521
+    },
+    "warehouse_size_bytes": 157298688,
+    "serving_size_bytes": 3420160,
+    "queries": [
+      {
+        "query": "inventory_kpis",
+        "status": "OK",
+        "rows": 1,
+        "duration_ms": 7.284
+      },
+      {
+        "query": "monthly_supply_demand",
+        "status": "OK",
+        "rows": 42,
+        "duration_ms": 14.95
+      },
+      {
+        "query": "lot_risk",
+        "status": "OK",
+        "rows": 58,
+        "duration_ms": 8.272
+      },
+      {
+        "query": "priority",
+        "status": "OK",
+        "rows": 10,
+        "duration_ms": 13.949
+      },
+      {
+        "query": "redistribution_candidates",
+        "status": "OK",
+        "rows": 10,
+        "duration_ms": 9.146
+      }
+    ]
+  },
+  "ended_utc": "2026-12-22T15:33:44.784122+00:00",
+  "duration_seconds": 0.614,
+  "sla_exceeded": false
+}

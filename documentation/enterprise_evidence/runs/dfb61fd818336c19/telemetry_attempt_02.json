@@ -1,0 +1,23 @@
+{
+  "cycle": 5,
+  "run_id": "eci_may_2026",
+  "task": "telemetry",
+  "attempt": 2,
+  "started_utc": "2026-12-21T21:58:06.509386+00:00",
+  "sla_target_seconds": 120,
+  "status": "SUCCESS",
+  "result": {
+    "cycle": 5,
+    "source_readings": 8200,
+    "micro_batches": 24,
+    "loaded": 8200,
+    "rejected": 0,
+    "remaining": 0,
+    "throughput_eps": 126.8562225444261,
+    "avg_ingest_latency_s": 2.6197617848714194,
+    "max_ingest_latency_s": 4.73518443107605
+  },
+  "ended_utc": "2026-12-21T21:59:12.110774+00:00",
+  "duration_seconds": 61.556,
+  "sla_exceeded": false
+}

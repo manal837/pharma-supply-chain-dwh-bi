@@ -1,0 +1,17 @@
+{
+  "cycle": 6,
+  "run_id": "eci_june_2026",
+  "task": "sdi",
+  "attempt": 1,
+  "started_utc": "2026-12-22T15:32:40.979820+00:00",
+  "sla_target_seconds": 60,
+  "status": "SUCCESS",
+  "result": {
+    "00_common_phase1.sql": 0.06,
+    "10_sales_demand.sql": 0.29,
+    "11_sdi_serving.sql": 0.03
+  },
+  "ended_utc": "2026-12-22T15:32:42.136235+00:00",
+  "duration_seconds": 1.115,
+  "sla_exceeded": false
+}

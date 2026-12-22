@@ -1,0 +1,50 @@
+// Tabular Editor 2 > Advanced Scripting. Run once after all 9 tables are imported.
+// Rerunning leaves existing measures unchanged.
+using System.Linq;
+var home = Model.Tables["de_runs"];
+System.Action<string,string,string,string> ensure = (n,d,f,folder) => {
+    var m = Model.AllMeasures.FirstOrDefault(x => x.Name == n);
+    if (m == null) { m = home.AddMeasure(n,d,folder); m.FormatString = f; }
+};
+string k = "DE | KPIs", o = "DE | Charts", c = "DE | Context";
+ensure(@"DE Run Status", @"IF(HASONEVALUE(de_runs[run_id]),IF(SELECTEDVALUE(de_runs[airflow_state])=""FAILED"",""Failed"",IF(SELECTEDVALUE(de_runs[status])=""Validated"",""Validated"",""Unconfirmed"")),""Select one run"")", @"", k);
+ensure(@"DE Run Duration Minutes", @"IF(HASONEVALUE(de_runs[run_id]),DIVIDE(COALESCE(MAX(de_runs[airflow_elapsed_seconds]),MAX(de_runs[measured_span_seconds])),60))", @"0.0"" min""", k);
+ensure(@"DE Checks Executed", @"COUNTROWS(de_checks)", @"#,0", o);
+ensure(@"DE Checks Passed", @"IF([DE Checks Executed]>0,COALESCE(CALCULATE(COUNTROWS(de_checks),de_checks[status]=""PASS""),0))", @"#,0", o);
+ensure(@"DE Validation Pass Rate", @"DIVIDE([DE Checks Passed],[DE Checks Executed])", @"0.0%", k);
+ensure(@"DE Observed Attempts", @"COUNTROWS(de_attempts)", @"#,0", o);
+ensure(@"DE Failed Attempts", @"IF([DE Observed Attempts]>0,COALESCE(CALCULATE(COUNTROWS(de_attempts),de_attempts[status]=""FAILED""),0))", @"#,0", k);
+ensure(@"DE Retry Attempts", @"IF([DE Observed Attempts]>0,COALESCE(CALCULATE(COUNTROWS(de_attempts),de_attempts[attempt]>1),0))", @"#,0", o);
+ensure(@"DE SLA Budget Overruns", @"IF([DE Observed Attempts]>0,COALESCE(CALCULATE(COUNTROWS(de_attempts),de_attempts[sla_exceeded]=1),0))", @"#,0", o);
+ensure(@"DE Task Duration Seconds", @"SUM(de_attempts[duration_seconds])", @"0.0"" s""", o);
+ensure(@"DE Task Budget Seconds", @"SUMX(FILTER(de_attempts,NOT ISBLANK(de_attempts[duration_seconds])),de_attempts[sla_target_seconds])", @"0"" s""", o);
+ensure(@"DE Rows Read", @"SUM(de_ingestion[rows_read])", @"#,0", o);
+ensure(@"DE Rows Rejected", @"SUM(de_ingestion[rows_rejected])", @"#,0", o);
+ensure(@"DE Rejection Rate", @"DIVIDE([DE Rows Rejected],SUMX(FILTER(de_ingestion,NOT ISBLANK(de_ingestion[rows_rejected])),de_ingestion[rows_read]))", @"0.00%", o);
+ensure(@"DE Rows Duplicate", @"SUM(de_ingestion[rows_duplicate])", @"#,0", o);
+ensure(@"DE IoT Source Readings", @"SUM(de_iot[source_readings])", @"#,0", o);
+ensure(@"DE IoT Loaded", @"SUM(de_iot[loaded])", @"#,0", o);
+ensure(@"DE IoT Micro Batches", @"SUM(de_iot[micro_batches])", @"#,0", o);
+ensure(@"DE IoT Throughput", @"IF(HASONEVALUE(de_runs[run_id]),MAX(de_iot[throughput_eps]))", @"0.0"" eps""", k);
+ensure(@"DE IoT Average Latency", @"AVERAGE(de_iot[avg_ingest_latency_s])", @"0.00"" s""", o);
+ensure(@"DE IoT Maximum Latency", @"MAX(de_iot[max_ingest_latency_s])", @"0.00"" s""", o);
+ensure(@"DE Query Duration MS", @"AVERAGE(de_queries[duration_ms])", @"0.00"" ms""", o);
+ensure(@"DE Query Rows Returned", @"SUM(de_queries[rows_returned])", @"#,0", o);
+ensure(@"DE Query Samples", @"COUNTROWS(de_queries)", @"#,0", o);
+ensure(@"DE Native Task Duration", @"MAX(de_task_states[duration_seconds])", @"0.0"" s""", o);
+ensure(@"DE Native Stage Status", @"SELECTEDVALUE(de_task_states[status])", @"", o);
+ensure(@"DE Native Stage Source", @"SELECTEDVALUE(de_task_states[state_source])", @"", o);
+ensure(@"DE Warehouse MB", @"DIVIDE(MAX(de_storage[warehouse_size_bytes]),1048576)", @"#,0.0"" MiB""", o);
+ensure(@"DE Serving MB", @"DIVIDE(MAX(de_storage[serving_size_bytes]),1048576)", @"#,0.0"" MiB""", o);
+ensure(@"DE Fact Rows", @"SUM(de_facts[rows])", @"#,0", o);
+ensure(@"DE Run Context", @"IF(HASONEVALUE(de_runs[run_id]),SELECTEDVALUE(de_runs[cycle_label]) & "" | Airflow: "" & SELECTEDVALUE(de_runs[airflow_state]),""Select one run"")", @"", c);
+ensure(@"DE Duration Context", @"IF(HASONEVALUE(de_runs[run_id]),IF(NOT ISBLANK(MAX(de_runs[airflow_elapsed_seconds])),""Airflow elapsed time"",IF(NOT ISBLANK(MAX(de_runs[measured_span_seconds])),""Observed evidence span"",""No elapsed time recorded"")))", @"", c);
+ensure(@"DE Check Context", @"IF([DE Checks Executed]>0,FORMAT([DE Checks Passed],""0"") & "" / "" & FORMAT([DE Checks Executed],""0"") & "" enterprise checks"",""No validation evidence"")", @"", c);
+ensure(@"DE Attempt Context", @"IF([DE Observed Attempts]>0,FORMAT([DE Retry Attempts],""0"") & "" retries | "" & FORMAT([DE SLA Budget Overruns],""0"") & "" budget overruns"",""No attempt evidence"")", @"", c);
+ensure(@"DE IoT Context", @"IF(COUNTROWS(de_iot)>0,FORMAT([DE IoT Micro Batches],""0"") & "" micro-batches"" & IF(NOT ISBLANK([DE IoT Average Latency]),"" | "" & FORMAT([DE IoT Average Latency],""0.00"") & "" s avg latency"","" | latency unavailable""),""No telemetry evidence"")", @"", c);
+ensure(@"DE Exported UTC", @"IF(HASONEVALUE(de_runs[run_id]),""Exported UTC: "" & SELECTEDVALUE(de_runs[exported_utc]),""Select one run"")", @"", c);
+ensure(@"DE Status Colour", @"SWITCH([DE Run Status],""Validated"",""#28685F"",""Failed"",""#9D493F"",""#806138"")", @"", c);
+ensure(@"DE Stage State Colour", @"SWITCH([DE Native Stage Status],""SUCCESS"",""#28685F"",""FAILED"",""#9D493F"",""UPSTREAM_FAILED"",""#9D493F"",""UP_FOR_RETRY"",""#806138"",""RUNNING"",""#437C94"",""UP_FOR_RESCHEDULE"",""#806138"",""#526A65"")", @"", c);
+ensure(@"DE Validation Colour", @"IF(ISBLANK([DE Validation Pass Rate]),""#526A65"",IF([DE Validation Pass Rate]=1,""#28685F"",""#9D493F""))", @"", c);
+ensure(@"DE Failed Colour", @"IF(ISBLANK([DE Failed Attempts]),""#526A65"",IF([DE Failed Attempts]>0,""#9D493F"",""#28685F""))", @"", c);
+Info("DE measures created. Save changes and return to Power BI.");

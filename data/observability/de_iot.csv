@@ -1,0 +1,3 @@
+﻿run_id,source_readings,loaded,rejected,remaining,micro_batches,throughput_eps,avg_ingest_latency_s,max_ingest_latency_s
+eci_june_2026,8777,8777,0,0,24,190.80619123054822,1.8552859624226887,3.8679039478302
+eci_may_2026,8200,8200,0,0,24,126.8562225444261,2.6197617848714194,4.73518443107605

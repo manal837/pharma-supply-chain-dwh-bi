@@ -1,0 +1,56 @@
+{
+  "cycle": 6,
+  "run_id": "eci_june_2026",
+  "task": "stage_sources",
+  "attempt": 1,
+  "started_utc": "2026-12-22T15:31:00.025870+00:00",
+  "sla_target_seconds": 60,
+  "status": "SUCCESS",
+  "result": {
+    "cycle": 6,
+    "period": [
+      "2026-06-01",
+      "2026-06-30"
+    ],
+    "files": {
+      "master": {
+        "file": "01_master_data_cycle06.csv",
+        "sha256": "60b0a1370d7404a7aac29763ea2545918657f3b3d7bc49858caa06b4fdbe7edd",
+        "rows": 2
+      },
+      "manufacturing": {
+        "file": "02_manufacturing_data_cycle06.csv",
+        "sha256": "47ad2c784c555a914e2bf21b9f266696face47f842213943fe95b420f8661dff",
+        "rows": 17
+      },
+      "delivery": {
+        "file": "03_manufacturer_delivery_data_cycle06.csv",
+        "sha256": "6e6f0f68d80d5fb260bbb31374c259d401fc84109670ea51acfa5a276d70e28e",
+        "rows": 29
+      },
+      "warehouse": {
+        "file": "04_warehouse_data_cycle06.csv",
+        "sha256": "9bbac0495f86783f9daa81e0dcf8d8e76602c40d445fe33799d1bb904e28bce6",
+        "rows": 5270
+      },
+      "hospital": {
+        "file": "06_hospital_demand_data_cycle06.csv",
+        "sha256": "36089b02a09f021558f499ebd47f9f34d43c414cbbd8256b87df7bdc7d7fe73a",
+        "rows": 756
+      },
+      "sales": {
+        "file": "05_pharmacy_sales_data_cycle06.csv",
+        "sha256": "28cd477cf3a5f563af3a52125a348838047ee001c9eabc561103ab8e1cfa0fd7",
+        "rows": 8997
+      },
+      "iot": {
+        "file": "07_iot_streaming_data_cycle06.csv",
+        "sha256": "978dcd50ff1a9764aa3bff921e94408a5e27dfeb2ea9a280104c21495a12d1a2",
+        "rows": 8777
+      }
+    }
+  },
+  "ended_utc": "2026-12-22T15:31:01.384655+00:00",
+  "duration_seconds": 1.335,
+  "sla_exceeded": false
+}

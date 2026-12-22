@@ -1,0 +1,15 @@
+﻿run_id,fact_name,rows
+eci_june_2026,fact_hospital_demand,31752
+eci_june_2026,fact_inventory_snapshot,142809
+eci_june_2026,fact_iot_reading,345324
+eci_june_2026,fact_manufacturer_delivery,1184
+eci_june_2026,fact_manufacturing,667
+eci_june_2026,fact_pharmacy_delivery,4263
+eci_june_2026,fact_pharmacy_sales,555521
+eci_may_2026,fact_hospital_demand,30996
+eci_may_2026,fact_inventory_snapshot,137539
+eci_may_2026,fact_iot_reading,336547
+eci_may_2026,fact_manufacturer_delivery,1155
+eci_may_2026,fact_manufacturing,650
+eci_may_2026,fact_pharmacy_delivery,4179
+eci_may_2026,fact_pharmacy_sales,546524

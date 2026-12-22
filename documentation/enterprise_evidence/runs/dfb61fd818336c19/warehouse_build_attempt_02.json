@@ -1,0 +1,25 @@
+{
+  "cycle": 5,
+  "run_id": "eci_may_2026",
+  "task": "warehouse_build",
+  "attempt": 2,
+  "started_utc": "2026-12-21T21:59:22.085374+00:00",
+  "sla_target_seconds": 120,
+  "status": "SUCCESS",
+  "result": {
+    "rows_staged": {
+      "master": 2,
+      "manufacturing": 18,
+      "delivery": 32,
+      "warehouse": 5314,
+      "hospital": 756,
+      "sales": 9379,
+      "iot": 8200
+    },
+    "mart_seconds": {},
+    "seconds": 6.4
+  },
+  "ended_utc": "2026-12-21T21:59:28.702488+00:00",
+  "duration_seconds": 6.535,
+  "sla_exceeded": false
+}

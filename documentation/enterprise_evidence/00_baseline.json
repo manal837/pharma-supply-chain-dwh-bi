@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "execution_utc": "2026-12-21T21:33:56.116646+00:00",
+  "seconds": 1.069,
+  "period": {
+    "inventory_as_of": "2026-04-30 00:00:00",
+    "latest_demand_month": "2026-04-01 00:00:00",
+    "latest_sale_ts": "2026-04-30 21:57:13",
+    "latest_iot_ts": "2026-04-30 23:30:00",
+    "built_at": "2026-12-22 02:33:55.086247+05:00"
+  },
+  "tables": {
+    "eci_reporting_period": 1,
+    "eci_monthly_performance": 15120,
+    "eci_lot_risk": 184,
+    "eci_current_position": 378,
+    "eci_replenishment_priority": 51,
+    "eci_redistribution_opportunity": 27,
+    "eci_supply_flow": 2349
+  },
+  "checks": [
+    {
+      "check": "eci_monthly_performance unique grain",
+      "status": "PASS",
+      "source": 0,
+      "enterprise": 0
+    },
+    {
+      "check": "eci_current_position unique grain",
+      "status": "PASS",
+      "source": 0,
+      "enterprise": 0
+    },
+    {
+      "check": "eci_lot_risk unique grain",
+      "status": "PASS",
+      "source": 0,
+      "enterprise": 0
+    },
+    {
+      "check": "eci_replenishment_priority unique grain",
+      "status": "PASS",
+      "source": 0,
+      "enterprise": 0
+    },
+    {
+      "check": "eci_redistribution_opportunity unique grain",
+      "status": "PASS",
+      "source": 0,
+      "enterprise": 0
+    },
+    {
+      "check": "eci_monthly_performance known grain keys",
+      "status": "PASS",
+      "source": 0,
+      "enterprise": 0
+    },
+    {
+      "check": "eci_current_position known grain keys",
+      "status": "PASS",
+      "source": 0,
+      "enterprise": 0
+    },
+    {
+      "check": "eci_lot_risk known grain keys",
+      "status": "PASS",
+      "source": 0,
+      "enterprise": 0
+    },
+    {
+      "check": "Hospital demand quantity",
+      "status": "PASS",
+      "source": 6971826,
+      "enterprise": 6971826
+    },
+    {
+      "check": "Hospital unfulfilled quantity",
+      "status": "PASS",
+      "source": 5008,
+      "enterprise": 5008
+    },
+    {
+      "check": "Hospital consumption",
+      "status": "PASS",
+      "source": 6324404,
+      "enterprise": 6324404
+    },
+    {
+      "check": "Sales quantity",
+      "status": "PASS",
+      "source": 638896,
+      "enterprise": 638896
+    },
+    {
+      "check": "Sales revenue",
+      "status": "PASS",
+      "source": 6065600.189999656,
+      "enterprise": 6065600.1899999995
+    },
+    {
+      "check": "Current inventory positions",
+      "status": "PASS",
+      "source": 350,
+      "enterprise": 350
+    },
+    {
+      "check": "Current inventory value",
+      "status": "PASS",
+      "source": 2631767.366,
+      "enterprise": 2631767.3660000004
+    },
+    {
+      "check": "Current inventory lots",
+      "status": "PASS",
+      "source": 184,
+      "enterprise": 184
+    },
+    {
+      "check": "Expiry exposure within 90 days",
+      "status": "PASS",
+      "source": 13058.448300000002,
+      "enterprise": 13058.448300000002
+    },
+    {
+      "check": "Historical exposure lot value",
+      "status": "PASS",
+      "source": 1077984.7588,
+      "enterprise": 1077984.7588000002
+    },
+    {
+      "check": "Latest observed inventory value",
+      "status": "PASS",
+      "source": 2631767.366,
+      "enterprise": 2631767.366000001
+    },
+    {
+      "check": "Redistribution pair constraints",
+      "status": "PASS",
+      "source": 0,
+      "enterprise": 0
+    },
+    {
+      "check": "Source coverage",
+      "status": "PASS",
+      "source": "2026-04-01",
+      "enterprise": "2026-04-01"
+    },
+    {
+      "check": "Source coverage",
+      "status": "PASS",
+      "source": "2026-04-01",
+      "enterprise": "2026-04-01"
+    },
+    {
+      "check": "Source coverage",
+      "status": "PASS",
+      "source": "2026-04-30",
+      "enterprise": "2026-04-30"
+    }
+  ],
+  "kpis": {
+    "inventory_value_usd": 2631767.3660000004,
+    "active_positions": 195.0,
+    "risk_positions": 79.0,
+    "replenishment_cost_usd": 554140.9279999998,
+    "exposed_lots_still_in_stock": 62.0,
+    "exposed_stock_value_usd": 1077984.7588000002,
+    "expiry_value_90d_usd": 13058.448300000002
+  }
+}

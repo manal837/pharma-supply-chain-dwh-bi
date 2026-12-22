@@ -1,0 +1,78 @@
+{
+  "cycle": 6,
+  "run_id": "eci_june_2026",
+  "task": "batch",
+  "attempt": 1,
+  "started_utc": "2026-12-22T15:31:14.342150+00:00",
+  "sla_target_seconds": 120,
+  "status": "SUCCESS",
+  "result": {
+    "files": [
+      {
+        "domain": "master",
+        "file": "01_master_data_cycle06.csv",
+        "read": 2,
+        "valid": 2,
+        "rejected": 0,
+        "duplicate": 0,
+        "quality_pct": 100.0,
+        "load_seconds": "0.459151"
+      },
+      {
+        "domain": "manufacturing",
+        "file": "02_manufacturing_data_cycle06.csv",
+        "read": 17,
+        "valid": 17,
+        "rejected": 0,
+        "duplicate": 0,
+        "quality_pct": 100.0,
+        "load_seconds": "0.288429"
+      },
+      {
+        "domain": "delivery",
+        "file": "03_manufacturer_delivery_data_cycle06.csv",
+        "read": 29,
+        "valid": 29,
+        "rejected": 0,
+        "duplicate": 0,
+        "quality_pct": 100.0,
+        "load_seconds": "0.319655"
+      },
+      {
+        "domain": "warehouse",
+        "file": "04_warehouse_data_cycle06.csv",
+        "read": 5270,
+        "valid": 5270,
+        "rejected": 0,
+        "duplicate": 0,
+        "quality_pct": 100.0,
+        "load_seconds": "2.181184"
+      },
+      {
+        "domain": "hospital",
+        "file": "06_hospital_demand_data_cycle06.csv",
+        "read": 756,
+        "valid": 756,
+        "rejected": 0,
+        "duplicate": 0,
+        "quality_pct": 100.0,
+        "load_seconds": "0.628505"
+      },
+      {
+        "domain": "sales",
+        "file": "05_pharmacy_sales_data_cycle06.csv",
+        "read": 8997,
+        "valid": 8997,
+        "rejected": 0,
+        "duplicate": 0,
+        "quality_pct": 100.0,
+        "load_seconds": "5.028651"
+      }
+    ],
+    "rows_read": 15071,
+    "rejected": 0
+  },
+  "ended_utc": "2026-12-22T15:31:26.645552+00:00",
+  "duration_seconds": 10.941,
+  "sla_exceeded": false
+}

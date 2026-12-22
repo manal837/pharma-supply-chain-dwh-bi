@@ -1,0 +1,118 @@
+{
+  "cycle": 5,
+  "run_id": "eci_may_2026",
+  "task": "generate",
+  "attempt": 1,
+  "started_utc": "2026-12-21T21:55:37.839876+00:00",
+  "sla_target_seconds": 180,
+  "status": "SUCCESS",
+  "result": {
+    "cycle": 5,
+    "seed": 42,
+    "period": [
+      "2026-05-01",
+      "2026-05-31"
+    ],
+    "scenarios": [
+      {
+        "type": "price_change",
+        "medicines": [
+          "MED030",
+          "MED047"
+        ],
+        "effective": "2026-05-01",
+        "synthetic": true,
+        "note": "retail/wholesale +4%, cost +3% -> exercises SCD2 on dim_medicine"
+      },
+      {
+        "type": "injected_transit_temperature_excursion",
+        "shipment": "MFG-SHP-0001003",
+        "synthetic": true,
+        "note": "history has zero in-transit temperature excursions; injected so the cold-chain dashboard can be demonstrated",
+        "reading_window": [
+          "2026-05-10T15:30:00",
+          "2026-05-10T19:00:00"
+        ]
+      },
+      {
+        "type": "hospital_expansion",
+        "hospital": "HOSP006",
+        "synthetic": true,
+        "note": "beds +30, ICU +4 -> exercises SCD2 on dim_hospital"
+      }
+    ],
+    "rows": {
+      "master": 2,
+      "manufacturing": 18,
+      "delivery": 32,
+      "warehouse": 5314,
+      "hospital": 756,
+      "sales": 9379,
+      "iot": 8200
+    },
+    "generator_mode": "dependency_ordered_then_parallel_synthesis",
+    "simulation": "accelerated_calendar_month",
+    "max_parallel_workers": 3,
+    "workers": [
+      {
+        "domain": "master",
+        "thread": "MainThread",
+        "started_utc": "2026-12-21T21:56:07.526593+00:00",
+        "finished_utc": "2026-12-21T21:56:07.575982+00:00",
+        "seconds": 0.05,
+        "rows": 2
+      },
+      {
+        "domain": "manufacturing",
+        "thread": "MainThread",
+        "started_utc": "2026-12-21T21:56:07.576491+00:00",
+        "finished_utc": "2026-12-21T21:56:07.755592+00:00",
+        "seconds": 0.179,
+        "rows": 18
+      },
+      {
+        "domain": "delivery",
+        "thread": "MainThread",
+        "started_utc": "2026-12-21T21:56:07.755654+00:00",
+        "finished_utc": "2026-12-21T21:56:08.013835+00:00",
+        "seconds": 0.258,
+        "rows": 32
+      },
+      {
+        "domain": "warehouse",
+        "thread": "MainThread",
+        "started_utc": "2026-12-21T21:56:08.013887+00:00",
+        "finished_utc": "2026-12-21T21:56:09.736235+00:00",
+        "seconds": 1.722,
+        "rows": 5314
+      },
+      {
+        "domain": "hospital",
+        "thread": "pharma-source_0",
+        "started_utc": "2026-12-21T21:56:09.737816+00:00",
+        "finished_utc": "2026-12-21T21:56:59.994059+00:00",
+        "seconds": 47.125,
+        "rows": 756
+      },
+      {
+        "domain": "sales",
+        "thread": "pharma-source_1",
+        "started_utc": "2026-12-21T21:56:09.779080+00:00",
+        "finished_utc": "2026-12-21T21:56:49.516145+00:00",
+        "seconds": 38.136,
+        "rows": 9379
+      },
+      {
+        "domain": "iot",
+        "thread": "pharma-source_2",
+        "started_utc": "2026-12-21T21:56:10.278994+00:00",
+        "finished_utc": "2026-12-21T21:56:33.335325+00:00",
+        "seconds": 21.455,
+        "rows": 8200
+      }
+    ]
+  },
+  "ended_utc": "2026-12-21T21:57:02.323471+00:00",
+  "duration_seconds": 79.737,
+  "sla_exceeded": false
+}
